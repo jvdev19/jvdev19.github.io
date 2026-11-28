@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Fantasy VII — Guía Cronológica</title>
+  <style>
+    :root {
+      --bg-dark: #050a12;
+      --bg-panel: #0b1628;
+      --bg-card: #10203b;
+      --mako-cyan: #38e8ff;
+      --mako-glow: rgba(56, 232, 255, 0.22);
+      --mako-green: #4ef2b2;
+      --text-main: #eaf4ff;
+      --text-muted: #9bb3cf;
+      --border-subtle: rgba(56, 232, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #102544 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2vh 1.2vw;
+    }
+
+    .deck-container {
+      width: 97.5vw;
+      height: 97vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px var(--mako-glow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Cabecera */
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 24px;
+      background: rgba(5, 10, 18, 0.75);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .saga-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mako-cyan);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .audio-btn {
+      background: rgba(78, 242, 178, 0.12);
+      color: var(--mako-green);
+      border: 1px solid var(--mako-green);
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      background: var(--mako-green);
+      color: var(--bg-dark);
+    }
+
+    .audio-btn.speaking {
+      background: var(--mako-green);
+      color: var(--bg-dark);
+      box-shadow: 0 0 14px rgba(78, 242, 178, 0.45);
+    }
+
+    .slide-counter {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Diapositiva: Bloque de texto estrecho a la izquierda + Gran espacio para las 4 imágenes a la derecha */
+    .slide {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      padding: 16px 24px;
+      gap: 22px;
+      overflow: hidden;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      align-items: stretch;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Columna izquierda: Texto compacto y directo */
+    .text-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .text-header {
+      margin-bottom: 10px;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(56, 232, 255, 0.12);
+      border: 1px solid var(--mako-cyan);
+      color: var(--mako-cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.3rem, 1.75vw, 1.68rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .slide-lead {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .points-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .point-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 232, 255, 0.16);
+      border-left: 4px solid var(--mako-cyan);
+      border-radius: 9px;
+      padding: 9px 13px;
+    }
+
+    .point-card.accent {
+      border-left-color: var(--mako-green);
+    }
+
+    .point-card h3 {
+      font-size: 0.9rem;
+      color: var(--mako-cyan);
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .point-card.accent h3 {
+      color: var(--mako-green);
+    }
+
+    .point-card p {
+      font-size: 0.85rem;
+      line-height: 1.38;
+      color: var(--text-main);
+    }
+
+    .point-card strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Columna derecha: Área amplia para las 4 imágenes */
+    .media-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .media-frame {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      background: #070e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .quad-grid {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quad-tile {
+      display: contents;
+    }
+
+    .quad-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Pie de navegación */
+    .deck-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 24px;
+      background: rgba(5, 10, 18, 0.75);
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--mako-cyan);
+      border: 1px solid var(--mako-cyan);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--mako-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 15px var(--mako-glow);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Versión responsive: cada cuadrante ampliado y apilado uno debajo de otro */
+    @media (max-width: 960px) {
+      body {
+        height: auto;
+        overflow-y: auto;
+      }
+
+      .deck-container {
+        height: auto;
+        min-height: 96vh;
+      }
+
+      .slide.active {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .media-frame {
+        max-height: none;
+        height: auto;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .quad-grid {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .quad-tile {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--border-subtle);
+        background: #070e1a;
+      }
+
+      .quad-tile img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        object-fit: cover;
+        border-radius: 0;
+        transform: scale(2);
+      }
+
+      .quad-tile.tl img { transform-origin: 0% 0%; }
+      .quad-tile.tr img { transform-origin: 100% 0%; }
+      .quad-tile.bl img { transform-origin: 0% 100%; }
+      .quad-tile.br img { transform-origin: 100% 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container">
+    <header class="deck-header">
+      <span class="saga-badge">Final Fantasy VII · Cronología</span>
+      <div class="header-controls">
+        <button class="audio-btn" id="speakBtn" onclick="toggleSpeech()">🔊 Leer diapositiva</button>
+        <span class="slide-counter" id="slideCounter">Diapositiva 1 / 7</span>
+      </div>
+    </header>
+
+    <!-- DIAPOSITIVA 01: EL ORIGEN EN MIDGAR -->
+    <section class="slide active">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">01 · Prólogo en Midgar</span>
+          <h1 class="slide-title">Un mercenario en Midgar</h1>
+          <p class="slide-lead">
+            Cloud llega a la ciudad tras dejar SOLDADO para ganarse la vida como mercenario.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada a Midgar</h3>
+            <p>
+              <strong>Cloud</strong> deja atrás <strong>SOLDADO</strong> y llega a Midgar como mercenario.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Pasado en Nibelheim</h3>
+            <p>
+              <strong>Tifa</strong> y Cloud son amigos de la infancia; crecieron juntos en <strong>Nibelheim</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Propuesta de Avalancha</h3>
+            <p>
+              Al reencontrarse, Tifa le sugiere unirse a <strong>Avalancha</strong> aprovechando que hace trabajos a sueldo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Inicio en el Reactor 1</h3>
+            <p>
+              Arranca el juego original con la misión de sabotear el <strong>Reactor 1</strong> junto a Avalancha.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide01.jpg" alt="Cloud llega a Midgar" /></div>
+            <div class="quad-tile tr"><img src="slide01.jpg" alt="Infancia en Nibelheim con Tifa" /></div>
+            <div class="quad-tile bl"><img src="slide01.jpg" alt="Reencuentro y propuesta de Avalancha" /></div>
+            <div class="quad-tile br"><img src="slide01.jpg" alt="Misión en el Reactor 1" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 02: SHINRA, LA CORRIENTE VITAL Y AVALANCHA -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">02 · El Conflicto Central</span>
+          <h1 class="slide-title">Shinra, Mako y Avalancha</h1>
+          <p class="slide-lead">
+            La lucha por la energía del planeta enfrenta a una megacorporación contra una célula rebelde.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. El dominio de Shinra</h3>
+            <p>
+              <strong>Shinra</strong> es la compañía eléctrica que domina el mundo gracias a su monopolio energético y militar.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La Corriente Vital</h3>
+            <p>
+              La energía <strong>Mako</strong> que extrae Shinra del subsuelo es en realidad la <strong>Corriente Vital</strong> del planeta.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El grupo ecoterrorista Avalancha</h3>
+            <p>
+              <strong>Avalancha</strong> es una organización ecoterrorista que sabotea y destruye los <strong>reactores Mako</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Salvar el planeta</h3>
+            <p>
+              Sostienen que, si Shinra agota la <strong>Corriente Vital</strong>, el planeta acabará muriendo.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide02.jpg" alt="Torre de Shinra" /></div>
+            <div class="quad-tile tr"><img src="slide02.jpg" alt="Extracción de energía Mako" /></div>
+            <div class="quad-tile bl"><img src="slide02.jpg" alt="La Corriente Vital del planeta" /></div>
+            <div class="quad-tile br"><img src="slide02.jpg" alt="Sabotaje de Avalancha" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 03: SEGUNDA MISIÓN Y ENCUENTRO CON AERIS -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">03 · Los Suburbios y Aeris</span>
+          <h1 class="slide-title">Caída desde el reactor y encuentro con Aeris</h1>
+          <p class="slide-lead">
+            Un golpe fallido separa a Cloud del grupo y lo lleva directo hacia un encuentro clave.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Segunda misión con Avalancha</h3>
+            <p>
+              Cloud acompaña a <strong>Barret</strong> y <strong>Tifa</strong> en un nuevo sabotaje contra un reactor de Shinra.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Explosión y caída al vacío</h3>
+            <p>
+              Tras la explosión del reactor, Cloud pierde el equilibrio y cae desde la placa superior hacia los <strong>suburbios</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La iglesia de los suburbios</h3>
+            <p>
+              Un lecho de <strong>flores amarillas</strong> amortigua su caída en el interior de una vieja iglesia en ruinas.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Conoce a Aeris</h3>
+            <p>
+              Al despertar allí mismo conoce a <strong>Aeris</strong>, una florista de los suburbios que cuida el lugar.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide03.jpg" alt="Segunda misión con Avalancha" /></div>
+            <div class="quad-tile tr"><img src="slide03.jpg" alt="Explosión y caída desde el reactor" /></div>
+            <div class="quad-tile bl"><img src="slide03.jpg" alt="Iglesia en ruinas con flores amarillas" /></div>
+            <div class="quad-tile br"><img src="slide03.jpg" alt="Encuentro con Aeris" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 04: LOS CETRA, AERIS Y EL INTERÉS DE SHINRA -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">04 · Los Cetra y Shinra</span>
+          <h1 class="slide-title">Aeris, los Ancianos y la obsesión de Shinra</h1>
+          <p class="slide-lead">
+            La conexión de Aeris con el pasado del planeta explica por qué Shinra lleva tiempo tras ella.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Los Cetra (Ancianos)</h3>
+            <p>
+              Los <strong>Cetra</strong> habitaron el planeta hace mucho tiempo y poseían un vínculo espiritual directo con él.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Voz de la Corriente Vital</h3>
+            <p>
+              Podían <strong>comunicarse con el planeta</strong> y escuchar o sentir el flujo de su <strong>Corriente Vital</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Última superviviente</h3>
+            <p>
+              <strong>Aeris</strong> es la <strong>última superviviente</strong> conocida de los Cetra que sigue con vida.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. El interés de Shinra</h3>
+            <p>
+              <strong>Shinra</strong> la persigue desde hace tiempo por el valor que representan los Cetra para sus planes.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide04.jpg" alt="Antiguos Cetra" /></div>
+            <div class="quad-tile tr"><img src="slide04.jpg" alt="Conexión con la Corriente Vital" /></div>
+            <div class="quad-tile bl"><img src="slide04.jpg" alt="Aeris como última superviviente" /></div>
+            <div class="quad-tile br"><img src="slide04.jpg" alt="Persecución de Shinra" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 05: HUIDA DE SHINRA Y ELMYRA -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">05 · La Huida y Elmyra</span>
+          <h1 class="slide-title">Escape de Shinra y nueva familia</h1>
+          <p class="slide-lead">
+            La huida del edificio Shinra marca la infancia de Aeris y su llegada a los suburbios.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Cautivas en Shinra</h3>
+            <p>
+              <strong>Aeris</strong> y su madre estuvieron retenidas durante mucho tiempo en el <strong>edificio Shinra</strong>, hasta que decidieron escapar.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Enfermedad en el tren del Sector 7</h3>
+            <p>
+              Su madre estaba gravemente enferma y <strong>falleció</strong> al bajar en el tren del <strong>Sector 7</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El encuentro con Elmyra</h3>
+            <p>
+              Antes de morir, <strong>Elmyra</strong> encontró a la pequeña Aeris junto a su madre en la estación.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Madre adoptiva</h3>
+            <p>
+              Su madre le pidió que cuidara de Aeris, convirtiéndose <strong>Elmyra</strong> en su <strong>madre adoptiva</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide05.jpg" alt="Cautiverio en Shinra" /></div>
+            <div class="quad-tile tr"><img src="slide05.jpg" alt="Huida junto a su madre enferma" /></div>
+            <div class="quad-tile bl"><img src="slide05.jpg" alt="Encuentro con Elmyra en el Sector 7" /></div>
+            <div class="quad-tile br"><img src="slide05.jpg" alt="Adopción de Aeris por Elmyra" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 06: CASA DE AERIS Y EL PARQUE -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">06 · Noche en los Suburbios</span>
+          <h1 class="slide-title">Casa de Aeris y charla en el parque</h1>
+          <p class="slide-lead">
+            Un gesto protector de Cloud termina en una conversación íntima camino al Sector 7.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Encuentro con Elmyra</h3>
+            <p>
+              <strong>Aeris</strong> y <strong>Cloud</strong> van a casa de ella, donde Cloud conoce a <strong>Elmyra</strong> y se quedan a pasar la noche porque se ha hecho tarde.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Marcha en mitad de la noche</h3>
+            <p>
+              En mitad de la noche, Cloud decide irse en silencio para <strong>no generar problemas</strong> a Aeris ni a su familia.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Camino al Sector 7</h3>
+            <p>
+              Mientras va de camino al <strong>Sector 7</strong> se topa con Aeris, que ha salido tras él y le ha perseguido.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Confidencia en el parque</h3>
+            <p>
+              Al llegar al parque empiezan a intimar y Aeris le cuenta que tuvo un <strong>novio de SOLDADO</strong> que le recuerda mucho a él.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide06.jpg" alt="Cloud y Aeris en casa de Elmyra" /></div>
+            <div class="quad-tile tr"><img src="slide06.jpg" alt="Salida nocturna de Cloud" /></div>
+            <div class="quad-tile bl"><img src="slide06.jpg" alt="Encuentro camino al Sector 7" /></div>
+            <div class="quad-tile br"><img src="slide06.jpg" alt="Charla en el parque" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 07: DON CORNEO Y LA PLACA DEL SECTOR 7 -->
+    <section class="slide">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">07 · Don Corneo y el Sector 7</span>
+          <h1 class="slide-title">La confesión y el plan de Shinra</h1>
+          <p class="slide-lead">
+            El reencuentro con Tifa destapa un golpe devastador planeado contra los suburbios.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Reencuentro con Tifa</h3>
+            <p>
+              <strong>Cloud</strong> y <strong>Aeris</strong> se reúnen con <strong>Tifa</strong>, que anda tras los pasos de <strong>Don Corneo</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Confidente de Shinra</h3>
+            <p>
+              Don Corneo actúa como confidente de <strong>Shinra</strong> y está espiando los movimientos de <strong>Avalancha</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Interrogatorio y confesión</h3>
+            <p>
+              Entre <strong>Aeris</strong>, <strong>Cloud</strong> y <strong>Tifa</strong> logran acorralarlo y hacerle confesar los planes de la compañía.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Caída de la placa del Sector 7</h3>
+            <p>
+              Shinra planea derrumbar la placa del <strong>Sector 7</strong> sobre los suburbios y culpar a <strong>Avalancha</strong> para volver la opinión pública en su contra.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide07.jpg" alt="Reencuentro con Tifa tras Don Corneo" /></div>
+            <div class="quad-tile tr"><img src="slide07.jpg" alt="Don Corneo espiando a Avalancha" /></div>
+            <div class="quad-tile bl"><img src="slide07.jpg" alt="Interrogatorio a Don Corneo" /></div>
+            <div class="quad-tile br"><img src="slide07.jpg" alt="Caída de la placa del Sector 7" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="deck-footer">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+      <span class="hint">Usa las flechas ← → del teclado para navegar</span>
+      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </footer>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const counter = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    let current = 0;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      speakBtn.classList.remove("speaking");
+      speakBtn.textContent = "🔊 Leer diapositiva";
+    }
+
+    function toggleSpeech() {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no soporta lectura por voz.");
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+
+      const activeSlide = slides[current];
+      const title = activeSlide.querySelector(".slide-title")?.innerText || "";
+      const lead = activeSlide.querySelector(".slide-lead")?.innerText || "";
+      const cards = Array.from(activeSlide.querySelectorAll(".point-card"))
+        .map(card => {
+          const h3 = card.querySelector("h3")?.innerText || "";
+          const p = card.querySelector("p")?.innerText || "";
+          return `${h3}. ${p}`;
+        })
+        .join(" ");
+
+      const fullText = `${title}. ${lead}. ${cards}`;
+      const utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = "es-ES";
+      utterance.rate = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const esVoice = voices.find(v => v.lang.startsWith("es") && (v.name.includes("Natural") || v.name.includes("Google") || v.name.includes("Monica") || v.name.includes("Helena") || v.name.includes("Jorge")));
+      if (esVoice) utterance.voice = esVoice;
+
+      utterance.onstart = () => {
+        speakBtn.classList.add("speaking");
+        speakBtn.textContent = "⏹ Detener lectura";
+      };
+
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateDeck() {
+      stopSpeech();
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle("active", idx === current);
+      });
+      counter.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(step) {
+      const next = current + step;
+      if (next >= 0 && next < slides.length) {
+        current = next;
+        updateDeck();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    updateDeck();
+  </script>
+</body>
+</html>
