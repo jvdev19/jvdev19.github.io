@@ -46,6 +46,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
     }
 
     /* Cabecera */
@@ -58,6 +59,99 @@
       background: rgba(5, 10, 18, 0.75);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .menu-btn {
+      background: rgba(56, 232, 255, 0.1);
+      color: var(--mako-cyan);
+      border: 1px solid var(--mako-cyan);
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.open {
+      background: var(--mako-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 12px var(--mako-glow);
+    }
+
+    .slide-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, 86vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #071120;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 20px var(--mako-glow);
+      padding: 6px;
+      z-index: 50;
+    }
+
+    .slide-dropdown.open {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(56, 232, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .dropdown-item.active {
+      background: rgba(78, 242, 178, 0.16);
+      color: var(--mako-green);
+      font-weight: 600;
+    }
+
+    .dropdown-num {
+      color: var(--mako-cyan);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .dropdown-item.active .dropdown-num {
+      color: var(--mako-green);
     }
 
     .saga-badge {
@@ -113,6 +207,24 @@
       background: var(--mako-cyan);
       color: var(--bg-dark);
       box-shadow: 0 0 14px var(--mako-glow);
+    }
+
+    .music-btn {
+      background: rgba(155, 179, 207, 0.1);
+      color: var(--text-muted);
+      border: 1px solid rgba(155, 179, 207, 0.45);
+    }
+
+    .music-btn:hover {
+      background: rgba(155, 179, 207, 0.22);
+      color: #ffffff;
+    }
+
+    .music-btn.active {
+      background: rgba(78, 242, 178, 0.16);
+      color: var(--mako-green);
+      border-color: var(--mako-green);
+      box-shadow: 0 0 10px rgba(78, 242, 178, 0.25);
     }
 
     .slide-counter {
@@ -339,12 +451,16 @@
         padding: 10px 14px;
       }
 
+      .header-left {
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 160px;
+      }
+
       .saga-badge {
         font-size: 0.72rem;
         letter-spacing: 1.2px;
         line-height: 1.25;
-        flex: 1 1 auto;
-        min-width: 150px;
       }
 
       .slide-counter {
@@ -416,29 +532,41 @@
 
       .quad-tile {
         display: block;
-        position: relative;
         width: 100%;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
+        aspect-ratio: 4 / 3;
         border-radius: 12px;
         border: 1px solid var(--border-subtle);
-        background: #070e1a;
+        background-color: #070e1a;
+        background-repeat: no-repeat;
+        background-size: 200% 200%;
       }
 
       .quad-tile img {
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        max-height: none;
-        object-fit: cover;
-        border-radius: 0;
-        transform: scale(2);
+        display: none;
       }
 
-      .quad-tile.tl img { transform-origin: 0% 0%; }
-      .quad-tile.tr img { transform-origin: 100% 0%; }
-      .quad-tile.bl img { transform-origin: 0% 100%; }
-      .quad-tile.br img { transform-origin: 100% 100%; }
+      .quad-tile.tl { background-position: 0% 0%; }
+      .quad-tile.tr { background-position: 100% 0%; }
+      .quad-tile.bl { background-position: 0% 100%; }
+      .quad-tile.br { background-position: 100% 100%; }
+
+      /* Ajustes ad hoc en móvil para slides 30 a 41 */
+      .slide[data-slide="30"] .quad-tile {
+        aspect-ratio: 10 / 9;
+      }
+      .slide[data-slide="31"] .quad-tile,
+      .slide[data-slide="32"] .quad-tile,
+      .slide[data-slide="33"] .quad-tile,
+      .slide[data-slide="34"] .quad-tile,
+      .slide[data-slide="35"] .quad-tile,
+      .slide[data-slide="36"] .quad-tile,
+      .slide[data-slide="37"] .quad-tile,
+      .slide[data-slide="38"] .quad-tile,
+      .slide[data-slide="39"] .quad-tile,
+      .slide[data-slide="40"] .quad-tile,
+      .slide[data-slide="41"] .quad-tile {
+        aspect-ratio: 4 / 3;
+      }
 
       .deck-footer {
         padding: 10px 14px;
@@ -478,16 +606,21 @@
 
   <main class="deck-container">
     <header class="deck-header">
-      <span class="saga-badge">Final Fantasy VII · Cronología</span>
-      <span class="slide-counter" id="slideCounter">Diapositiva 1 / 34</span>
+      <div class="header-left" id="navMenuWrapper">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir índice de diapositivas" aria-expanded="false" onclick="toggleSlideMenu(event)">☰</button>
+        <span class="saga-badge">Final Fantasy VII · Cronología</span>
+        <nav class="slide-dropdown" id="slideDropdown" aria-label="Índice de diapositivas"></nav>
+      </div>
+      <span class="slide-counter" id="slideCounter">Diapositiva 1 / 41</span>
       <div class="header-controls">
+        <button class="audio-btn music-btn active" id="musicBtn" type="button" onclick="toggleMusicManual()">🎵 Música: ON</button>
         <button class="audio-btn" id="speakBtn" onclick="toggleSpeech(false)">🔊 Leer diapositiva</button>
         <button class="audio-btn auto-btn" id="autoPlayBtn" onclick="toggleSpeech(true)">⏩ Autorreproducción</button>
       </div>
     </header>
 
     <!-- DIAPOSITIVA 01: EL ORIGEN EN MIDGAR -->
-    <section class="slide active">
+    <section class="slide active" data-slide="1">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">01 · Prólogo en Midgar</span>
@@ -541,7 +674,7 @@
     </section>
 
     <!-- DIAPOSITIVA 02: SHINRA, LA CORRIENTE VITAL Y AVALANCHA -->
-    <section class="slide">
+    <section class="slide" data-slide="2">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">02 · El Conflicto Central</span>
@@ -595,7 +728,7 @@
     </section>
 
     <!-- DIAPOSITIVA 03: SEGUNDA MISIÓN Y ENCUENTRO CON AERIS -->
-    <section class="slide">
+    <section class="slide" data-slide="3">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">03 · Los Suburbios y Aeris</span>
@@ -649,7 +782,7 @@
     </section>
 
     <!-- DIAPOSITIVA 04: LOS CETRA, AERIS Y EL INTERÉS DE SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="4">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">04 · Los Cetra y Shinra</span>
@@ -703,7 +836,7 @@
     </section>
 
     <!-- DIAPOSITIVA 05: HUIDA DE SHINRA Y ELMYRA -->
-    <section class="slide">
+    <section class="slide" data-slide="5">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">05 · La Huida y Elmyra</span>
@@ -757,7 +890,7 @@
     </section>
 
     <!-- DIAPOSITIVA 06: CASA DE AERIS Y EL PARQUE -->
-    <section class="slide">
+    <section class="slide" data-slide="6">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">06 · Noche en los Suburbios</span>
@@ -811,7 +944,7 @@
     </section>
 
     <!-- DIAPOSITIVA 07: DON CORNEO Y LA PLACA DEL SECTOR 7 -->
-    <section class="slide">
+    <section class="slide" data-slide="7">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">07 · Don Corneo y el Sector 7</span>
@@ -865,7 +998,7 @@
     </section>
 
     <!-- DIAPOSITIVA 08: BATALLA EN EL SECTOR 7 Y CAÍDA DEL PILAR -->
-    <section class="slide">
+    <section class="slide" data-slide="8">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">08 · El Pilar del Sector 7</span>
@@ -919,7 +1052,7 @@
     </section>
 
     <!-- DIAPOSITIVA 09: CASA DE ELMYRA, MARLENE Y DECISIÓN DE IR A POR SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="9">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">09 · Casa de Elmyra y Marlene</span>
@@ -973,7 +1106,7 @@
     </section>
 
     <!-- DIAPOSITIVA 10: CAMINO A SHINRA, LOS ANCIANOS Y EL ECO DE SEFIROT -->
-    <section class="slide">
+    <section class="slide" data-slide="10">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">10 · Camino al Edificio Shinra</span>
@@ -1027,7 +1160,7 @@
     </section>
 
     <!-- DIAPOSITIVA 11: INFILTRACIÓN, LABORATORIO DE HOJO Y JENOVA -->
-    <section class="slide">
+    <section class="slide" data-slide="11">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">11 · El Laboratorio de Hojo</span>
@@ -1081,7 +1214,7 @@
     </section>
 
     <!-- DIAPOSITIVA 12: RESCATE DE AERIS, RED XIII, SALA PRESIDENCIAL Y CELDAS -->
-    <section class="slide">
+    <section class="slide" data-slide="12">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">12 · Sala Presidencial y Celdas</span>
@@ -1135,7 +1268,7 @@
     </section>
 
     <!-- DIAPOSITIVA 13: CELDAS ABIERTAS, MASACRE EN SHINRA Y PRESIDENTE ATRAVESADO -->
-    <section class="slide">
+    <section class="slide" data-slide="13">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">13 · La Noche de la Masacre</span>
@@ -1189,7 +1322,7 @@
     </section>
 
     <!-- DIAPOSITIVA 14: HUIDA DEL EDIFICIO SHINRA Y PERSECUCIÓN EN MIDGAR -->
-    <section class="slide">
+    <section class="slide" data-slide="14">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">14 · Huida por Midgar</span>
@@ -1243,7 +1376,7 @@
     </section>
 
     <!-- DIAPOSITIVA 15: RUMBO AL MUNDO EXTERIOR -->
-    <section class="slide">
+    <section class="slide" data-slide="15">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">15 · Rumbo al Mundo Exterior</span>
@@ -1297,7 +1430,7 @@
     </section>
 
     <!-- DIAPOSITIVA 16: CAMINO A KALM Y LA MATERIA DE AERIS -->
-    <section class="slide">
+    <section class="slide" data-slide="16">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">16 · Camino a Kalm</span>
@@ -1351,7 +1484,7 @@
     </section>
 
     <!-- DIAPOSITIVA 17: LLEGADA A KALM Y LOS HOMBRES DE MANTO NEGRO -->
-    <section class="slide">
+    <section class="slide" data-slide="17">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">17 · Llegada a Kalm</span>
@@ -1405,7 +1538,7 @@
     </section>
 
     <!-- DIAPOSITIVA 18: EL PASADO DE CLOUD 1 -->
-    <section class="slide">
+    <section class="slide" data-slide="18">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 1</span>
@@ -1459,7 +1592,7 @@
     </section>
 
     <!-- DIAPOSITIVA 19: EL PASADO DE CLOUD 2 -->
-    <section class="slide">
+    <section class="slide" data-slide="19">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 2</span>
@@ -1513,7 +1646,7 @@
     </section>
 
     <!-- DIAPOSITIVA 20: EL PASADO DE CLOUD 3 -->
-    <section class="slide">
+    <section class="slide" data-slide="20">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 3</span>
@@ -1567,7 +1700,7 @@
     </section>
 
     <!-- DIAPOSITIVA 21: EL PASADO DE CLOUD 4 -->
-    <section class="slide">
+    <section class="slide" data-slide="21">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 4</span>
@@ -1621,7 +1754,7 @@
     </section>
 
     <!-- DIAPOSITIVA 22: EL PASADO DE CLOUD 5 -->
-    <section class="slide">
+    <section class="slide" data-slide="22">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 5</span>
@@ -1675,7 +1808,7 @@
     </section>
 
     <!-- DIAPOSITIVA 23: EL PASADO DE CLOUD 6 -->
-    <section class="slide">
+    <section class="slide" data-slide="23">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 6</span>
@@ -1729,7 +1862,7 @@
     </section>
 
     <!-- DIAPOSITIVA 24: EL PASADO DE CLOUD 7 -->
-    <section class="slide">
+    <section class="slide" data-slide="24">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 7</span>
@@ -1783,7 +1916,7 @@
     </section>
 
     <!-- DIAPOSITIVA 25: EL PASADO DE CLOUD 8 -->
-    <section class="slide">
+    <section class="slide" data-slide="25">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 8</span>
@@ -1837,7 +1970,7 @@
     </section>
 
     <!-- DIAPOSITIVA 26: EL PASADO DE CLOUD 9 -->
-    <section class="slide">
+    <section class="slide" data-slide="26">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 9</span>
@@ -1891,7 +2024,7 @@
     </section>
 
     <!-- DIAPOSITIVA 27: EL PASADO DE CLOUD 10 -->
-    <section class="slide">
+    <section class="slide" data-slide="27">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 10</span>
@@ -1945,7 +2078,7 @@
     </section>
 
     <!-- DIAPOSITIVA 28: EL PASADO DE CLOUD 11 -->
-    <section class="slide">
+    <section class="slide" data-slide="28">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 11</span>
@@ -1999,7 +2132,7 @@
     </section>
 
     <!-- DIAPOSITIVA 29: EL PASADO DE CLOUD 12 -->
-    <section class="slide">
+    <section class="slide" data-slide="29">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">El pasado de Cloud 12</span>
@@ -2053,7 +2186,7 @@
     </section>
 
     <!-- DIAPOSITIVA 30: MIENTRAS TANTO EN SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="30">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">30 · Mientras tanto en Shinra</span>
@@ -2107,7 +2240,7 @@
     </section>
 
     <!-- DIAPOSITIVA 31: A SOLAS EN LA POSADA DE KALM -->
-    <section class="slide">
+    <section class="slide" data-slide="31">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">31 · A solas en Kalm</span>
@@ -2161,7 +2294,7 @@
     </section>
 
     <!-- DIAPOSITIVA 32: LAS DUDAS Y EL SILENCIO DE TIFA -->
-    <section class="slide">
+    <section class="slide" data-slide="32">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">32 · Las dudas de Tifa</span>
@@ -2215,7 +2348,7 @@
     </section>
 
     <!-- DIAPOSITIVA 33: EL COMUNICADO DE RUFUS Y EL RUMBO TRAS SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="33">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">33 · Comunicado de Rufus</span>
@@ -2269,7 +2402,7 @@
     </section>
 
     <!-- DIAPOSITIVA 34: RUMBO A JUNON, YUFFIE Y EL BARCO DE SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="34">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">34 · Rumbo a Junon</span>
@@ -2322,6 +2455,384 @@
       </div>
     </section>
 
+    <!-- DIAPOSITIVA 35: DISCURSO EN JUNON, CAÑÓN Y ZARPE A COSTA DEL SOL -->
+    <section class="slide" data-slide="35">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">35 · Discurso en Junon</span>
+          <h1 class="slide-title">El cañón de Junon, la rabia de Yuffie y el zarpe</h1>
+          <p class="slide-lead">
+            Ya a bordo del barco antes de zarpar, el grupo presencia el despliegue militar de Rufus en Junon y la reacción furiosa de Yuffie antes de partir hacia Costa del Sol.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Junon y el cañón gigante desde el barco</h3>
+            <p>
+              El equipo ya está subido al barco antes de zarpar hacia <strong>Costa del Sol</strong> y contempla <strong>Junon</strong> en todo su esplendor con el <strong>cañón gigante</strong> en lo alto, mientras todo el ejército de <strong>Shinra</strong> está reunido y <strong>Rufus</strong> pronuncia su discurso.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Discurso militar y disparo al océano</h3>
+            <p>
+              <strong>Rufus</strong> da un discurso militar señalando a <strong>Heidegger</strong> que ha vuelto a declarar la guerra y acusando a <strong>Avalancha</strong> de cómplice en un complot contra <strong>Shinra</strong>, disparando el cañón hacia el océano como gesto desafiante.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Yuffie rabiosa en el barco</h3>
+            <p>
+              En el barco, <strong>Yuffie</strong> aparece rabiosa junto al equipo al comprender que aquello supone una declaración de guerra contra su pueblo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Zarpe hacia Costa del Sol</h3>
+            <p>
+              El barco termina zarpando y se ve desde una toma alejada avanzando por el mar rumbo a <strong>Costa del Sol</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide35.jpg" alt="El grupo a bordo del barco mirando Junon con su cañón gigante, el ejército de Shinra reunido y Rufus dando un discurso" /></div>
+            <div class="quad-tile tr"><img src="slide35.jpg" alt="Rufus dando un discurso militar junto a Heidegger, señalando a Avalancha y disparando el cañón al océano como desafío" /></div>
+            <div class="quad-tile bl"><img src="slide35.jpg" alt="Yuffie en el barco rabiosa junto al grupo al saber que es una declaración de guerra contra su pueblo" /></div>
+            <div class="quad-tile br"><img src="slide35.jpg" alt="Plano alejado del barco zarpando por el mar hacia Costa del Sol" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 36: COSTA DEL SOL, INQUIETUD DE BARRET Y RUMBO A COREL -->
+    <section class="slide" data-slide="36">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">36 · Costa del Sol</span>
+          <h1 class="slide-title">Costa del Sol, la inquietud de Barret y rumbo a Corel</h1>
+          <p class="slide-lead">
+            Al desembarcar en Costa del Sol, el grupo observa a las capas negras, decide avanzar hacia Corel y percibe la preocupación oculta de Barret.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada a Costa del Sol y capas negras</h3>
+            <p>
+              El grupo llega a <strong>Costa del Sol</strong> y, al bajar del barco, advierte que varios individuos con <strong>capas negras</strong> habían viajado también a bordo y desembarcan allí, reforzando la sospecha de que están ligados a <strong>Sefirot</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Terraza en Costa del Sol y rumbo a Corel</h3>
+            <p>
+              El grupo se reúne en una terraza de <strong>Costa del Sol</strong> para tomar algo y decidir su próximo destino, concluyendo que lo más lógico es ir hacia <strong>Corel</strong> —hacia donde van las capas negras y más allá del cual está el pueblo natal de <strong>Red XIII</strong>—, mientras <strong>Barret</strong> muestra un rostro preocupado.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El recuerdo de Barret en el precipicio</h3>
+            <p>
+              El enfoque se centra en <strong>Barret</strong>, sumido en sus pensamientos mientras recuerda a <strong>Scarlett</strong> y cómo sujetaba a su mejor amigo <strong>Dyne</strong> en un precipicio con el pueblo quemándose al fondo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Partida hacia Corel tras las túnicas negras</h3>
+            <p>
+              El grupo sale de <strong>Costa del Sol</strong> encaminándose hacia <strong>Corel</strong>, comprobando que las <strong>túnicas negras</strong> avanzan en esa misma dirección.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide36.jpg" alt="El grupo bajando del barco en Costa del Sol y viendo desembarcar a individuos con capas negras vinculados a Sefirot" /></div>
+            <div class="quad-tile tr"><img src="slide36.jpg" alt="El grupo en una terraza de Costa del Sol decidiendo ir hacia Corel con Barret preocupado" /></div>
+            <div class="quad-tile bl"><img src="slide36.jpg" alt="Primer plano de Barret recordando a Scarlett, a Dyne en el precipicio y el pueblo en llamas" /></div>
+            <div class="quad-tile br"><img src="slide36.jpg" alt="El grupo saliendo de Costa del Sol rumbo a Corel mientras las túnicas negras van en esa dirección" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 37: COREL, GOLD SAUCER Y LA MASACRE -->
+    <section class="slide" data-slide="37">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">37 · Corel y Gold Saucer</span>
+          <h1 class="slide-title">Corel, Gold Saucer y la masacre</h1>
+          <p class="slide-lead">
+            En Corel sale a la luz el trágico pasado de Barret antes de subir a Gold Saucer, donde un extraño muñeco de la fortuna anuncia una pérdida y ocurre una matanza.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Rechazo en Corel hacia Barret</h3>
+            <p>
+              El grupo llega a <strong>Corel</strong> y sus habitantes reciben a <strong>Barret</strong> con abucheos y desprecio, llamándolo traidor y acusándolo de haber vendido al pueblo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Camino a Gold Saucer y la verdad sobre Corel</h3>
+            <p>
+              De camino a <strong>Gold Saucer</strong> en teleférico para seguir rumbo a <strong>Cañón Cosmo</strong> —el pueblo natal de <strong>Red XIII</strong>—, <strong>Barret</strong> confiesa que aceptó instalar un reactor de <strong>Shinra</strong> en <strong>Corel</strong>, pero explotó al usarlo como conejillo de indias; <strong>Shinra</strong> incendió el pueblo para encubrirlo y <strong>Barret</strong> perdió a su mejor amigo, que se oponía al reactor, antes de rebelarse contra <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Cait Sith y la profecía en Gold Saucer</h3>
+            <p>
+              Ya en <strong>Gold Saucer</strong> conocen a <strong>Cait Sith</strong>, un sospechoso muñeco que lee la fortuna y les lanza una inquietante predicción: <em>«Conseguiréis vuestro objetivo, pero perderéis algo muy preciado en el camino»</em>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Matanza a tiros en Gold Saucer</h3>
+            <p>
+              Tras pasar la noche en <strong>Gold Saucer</strong>, a la mañana siguiente descubren que ha habido una matanza en una de las zonas del parque y que varias personas han aparecido fallecidas por disparos.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide37.jpg" alt="El grupo llegando a Corel mientras los habitantes abuchean y llaman traidor a Barret" /></div>
+            <div class="quad-tile tr"><img src="slide37.jpg" alt="El grupo junto a Barret apenado antes de subir en teleférico hacia Gold Saucer" /></div>
+            <div class="quad-tile bl"><img src="slide37.jpg" alt="Encuentro con Cait Sith en Gold Saucer leyendo la fortuna al grupo" /></div>
+            <div class="quad-tile br"><img src="slide37.jpg" alt="Escena de la matanza a tiros descubierta a la mañana siguiente en Gold Saucer" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 38: DIO, CAIT SITH Y EL DUELO CONTRA DYNE EN COREL -->
+    <section class="slide" data-slide="38">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">38 · Prisión de Corel</span>
+          <h1 class="slide-title">Dio, la unión de Cait Sith y el duelo contra Dyne</h1>
+          <p class="slide-lead">
+            Tras la matanza en Gold Saucer, Dio pone bajo sospecha a Barret, Cait Sith se suma al grupo y Barret ajusta cuentas con Dyne en la prisión de Corel.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Sospecha de Dio por el arma de fuego</h3>
+            <p>
+              <strong>Dio</strong>, el dueño del parque, pide al grupo que investigue los asesinatos cometidos con un arma de fuego, ya que sabe que <strong>Barret</strong> lleva un arma de fuego y lo considera sospechoso.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Cait Sith se une al grupo</h3>
+            <p>
+              <strong>Cait Sith</strong> decide unirse al grupo explicando que conoce bien el parque y la <strong>prisión de Corel</strong> bajo él, y revelando que en realidad es un robot con contacto directo con <strong>Shinra</strong> que puede ayudarles; el grupo, aunque reticente, acepta que se sume.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La verdad sobre Dyne en la prisión de Corel</h3>
+            <p>
+              Ya en la <strong>prisión de Corel</strong>, <strong>Barret</strong> explica al grupo que el autor de los asesinatos es <strong>Dyne</strong> —el compañero al que intentó salvar cuando <strong>Shinra</strong> destruyó <strong>Corel</strong>—, y que por los disparos de los soldados de <strong>Shinra</strong> ambos perdieron un brazo y se injertaron un arma pistola en cada uno.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Victoria de Barret frente a Dyne</h3>
+            <p>
+              <strong>Barret</strong> se enfrenta a <strong>Dyne</strong> y consigue vencerlo en combate, cerrando así el enfrentamiento.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide38.jpg" alt="Dio pidiendo al grupo investigar los asesinatos con arma de fuego ante la sospecha sobre Barret" /></div>
+            <div class="quad-tile tr"><img src="slide38.jpg" alt="Cait Sith uniéndose al grupo tras explicar que conoce la prisión de Corel y tiene contacto con Shinra" /></div>
+            <div class="quad-tile bl"><img src="slide38.jpg" alt="Barret en la prisión de Corel explicando la historia de Dyne y las armas injertadas tras los disparos de Shinra" /></div>
+            <div class="quad-tile br"><img src="slide38.jpg" alt="Barret enfrentándose a Dyne y ganándole" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 39: MARLENE, EL ADIÓS DE DYNE Y EL BUGGY DE DIO -->
+    <section class="slide" data-slide="39">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">39 · El legado de Dyne</span>
+          <h1 class="slide-title">Marlene, el adiós de Dyne y el buggy de Dio</h1>
+          <p class="slide-lead">
+            Tras el combate, Barret revela a Dyne que Marlene es su hija biológica antes de un desenlace desgarrador, y el grupo obtiene el buggy de Dio para continuar su camino.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Marlene es hija biológica de Dyne</h3>
+            <p>
+              <strong>Dyne</strong> queda malherido y <strong>Barret</strong> le confiesa que <strong>Marlene</strong> es en realidad su <strong>hija biológica</strong>, contándole que tras la tragedia de <strong>Corel</strong> él se hizo cargo de ella y se la llevó a <strong>Midgar</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. El salto al precipicio y el dolor de Barret</h3>
+            <p>
+              <strong>Dyne</strong> decide quitarse la vida porque no soporta que su hija le vea convertido en un loco asesino, lanzándose al vacío desde un precipicio con los brazos abiertos mientras <strong>Barret</strong> grita desconsolado en primer plano.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Las llaves del buggy de Dio</h3>
+            <p>
+              El grupo habla con <strong>Dio</strong> para informarle de que el misterio ya está resuelto y este les entrega las llaves de un <strong>coche buggy</strong> para que continúen su viaje.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Travesía en el buggy hacia su destino</h3>
+            <p>
+              El grupo se sube al <strong>coche buggy</strong> y avanza por la ruta para proseguir su camino.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide39.jpg" alt="Dyne malherido escuchando a Barret contarle que Marlene es su hija biológica y que él se la llevó a Midgar" /></div>
+            <div class="quad-tile tr"><img src="slide39.jpg" alt="Dyne lanzándose por un precipicio con los brazos abiertos mientras Barret grita triste en primer plano" /></div>
+            <div class="quad-tile bl"><img src="slide39.jpg" alt="El grupo hablando con Dio tras resolver el misterio y recibiendo las llaves de un coche buggy" /></div>
+            <div class="quad-tile br"><img src="slide39.jpg" alt="Todo el grupo viajando dentro del coche buggy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 40: GONGAGA, ZACK Y LA CONFESIÓN DE TIFA A AERIS -->
+    <section class="slide" data-slide="40">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">40 · Parada en Gongaga</span>
+          <h1 class="slide-title">Gongaga, el recuerdo de Zack y la confesión a Aeris</h1>
+          <p class="slide-lead">
+            En una pausa en la selvática Gongaga, los padres de Zack preguntan por él al ver a Cloud, Aeris confiesa su pasado y Tifa comparte en secreto sus dudas con Aeris.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Descanso en las chozas de Gongaga</h3>
+            <p>
+              El grupo hace una parada en <strong>Gongaga</strong> para descansar, una zona selvática con varias casas de tipo choza en el centro.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La pareja pregunta por su hijo Zack</h3>
+            <p>
+              Un matrimonio se acerca a hablar con el grupo y pregunta por su hijo <strong>Zack</strong> tras reconocer a <strong>Cloud</strong> como miembro de <strong>SOLDADO</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Confesión de Aeris sobre Zack</h3>
+            <p>
+              <strong>Aeris</strong> confiesa a <strong>Cloud</strong> que aquel era el exnovio de <strong>SOLDADO</strong> al que se refería en el parque porque le recordaba a él, explicando que no ha dicho nada a su familia para no preocuparlos y que desapareció sin dejar rastro.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Tifa confiesa sus dudas a Aeris en secreto</h3>
+            <p>
+              Con el grupo al fondo en <strong>Gongaga</strong>, <strong>Tifa</strong> habla discretamente en primer plano con <strong>Aeris</strong> y le confiesa lo que callaba: hasta donde ella sabe, <strong>Cloud</strong> nunca estuvo en <strong>Nibelheim</strong>, pero teme por su salud mental porque sabe que los experimentos realizados con <strong>SOLDADO</strong> provocan a menudo <strong>degradación celular</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide40.jpg" alt="El grupo descansando en Gongaga, zona selvática con varias casas tipo choza en el centro" /></div>
+            <div class="quad-tile tr"><img src="slide40.jpg" alt="Pareja de marido y mujer hablando con el grupo y preguntando por su hijo Zack al reconocer a Cloud como SOLDADO" /></div>
+            <div class="quad-tile bl"><img src="slide40.jpg" alt="Aeris confesando a Cloud que Zack era su exnovio de SOLDADO que desapareció sin dejar rastro" /></div>
+            <div class="quad-tile br"><img src="slide40.jpg" alt="Tifa y Aeris hablando en primer plano en Gongaga mientras el grupo está al fondo" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 41: CAÑÓN COSMO, LA CORRIENTE VITAL Y EL LEGADO DE SETO -->
+    <section class="slide" data-slide="41">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">41 · Cañón Cosmo</span>
+          <h1 class="slide-title">Cañón Cosmo, la Corriente Vital y el legado de Seto</h1>
+          <p class="slide-lead">
+            En el hogar de Red XIII, cuna del estudio del planeta, Bugenhagen comparte la sabiduría de la Corriente Vital y Nanaki descubre la verdadera valentía de su padre Seto.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada en buggy a Cañón Cosmo</h3>
+            <p>
+              El grupo llega en buggy a <strong>Cañón Cosmo</strong> —cuna de la investigación sobre el planeta—, donde los vecinos y <strong>Bugenhagen</strong> reciben a <strong>Nanaki</strong> (<strong>Red XIII</strong>), quien salta feliz del coche para reencontrarse con los suyos.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Bugenhagen y la Corriente Vital</h3>
+            <p>
+              En su planetario, <strong>Bugenhagen</strong> explica al equipo la <strong>Corriente Vital</strong>: cuando alguien muere regresa al planeta para volver a renacer, pero si <strong>Shinra</strong> extrae su energía mediante los reactores, el planeta acabará muriendo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Las pruebas de la tribu Gi</h3>
+            <p>
+              <strong>Bugenhagen</strong> conduce al grupo a la entrada de las pruebas de la <strong>tribu Gi</strong>, recordando que en <strong>Cañón Cosmo</strong> hubo una guerra contra los Gi que asaltaron el valle, que la familia de <strong>Red XIII</strong> los selló allí y que ahora él debe demostrar tener la misma fuerza de sus padres como protector del valle.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Victoria ante los Gi y la verdad de Seto</h3>
+            <p>
+              <strong>Red XIII</strong> vence a la <strong>tribu Gi</strong> con la estatua paralizada de <strong>Seto</strong> al fondo, descubriéndose que su padre no huyó durante la guerra, sino que resistió reteniendo a los Gi en la cueva secreta para sellarlos hasta que las lanzas lo dejaron petrificado.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide41.jpg" alt="El grupo llegando en buggy a Cañón Cosmo recibido por los vecinos, Bugenhagen y un Nanaki feliz" /></div>
+            <div class="quad-tile tr"><img src="slide41.jpg" alt="Bugenhagen explicando la Corriente Vital al grupo en su planetario" /></div>
+            <div class="quad-tile bl"><img src="slide41.jpg" alt="Bugenhagen llevando al equipo a la entrada de las pruebas de la tribu Gi" /></div>
+            <div class="quad-tile br"><img src="slide41.jpg" alt="Red XIII derrotando a la tribu Gi con la estatua paralizada de Seto al fondo" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="deck-footer">
       <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
       <span class="hint">Usa las flechas ← → del teclado para navegar</span>
@@ -2336,9 +2847,228 @@
     const nextBtn = document.getElementById("nextBtn");
     const speakBtn = document.getElementById("speakBtn");
     const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const slideDropdown = document.getElementById("slideDropdown");
     let current = 0;
     let isAutoPlaying = false;
     let autoPlayTimer = null;
+    let musicEnabled = true;
+
+    /* Sintetizador ambiental ligero con Web Audio API */
+    const ambientAudio = {
+      ctx: null,
+      masterGain: null,
+      intervalId: null,
+      step: 0,
+      mood: null,
+
+      moods: {
+        calm: {
+          tempoMs: 1350,
+          wave: "sine",
+          padGain: 0.022,
+          pulseGain: 0.014,
+          filterFreq: 760,
+          chords: [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 349.23], // Fmaj7
+            [196.00, 246.94, 293.66, 392.00]  // G6
+          ]
+        },
+        tension: {
+          tempoMs: 760,
+          wave: "triangle",
+          padGain: 0.024,
+          pulseGain: 0.02,
+          filterFreq: 520,
+          chords: [
+            [146.83, 174.61, 220.00, 277.18], // Dm(maj7) tenso
+            [138.59, 174.61, 207.65, 261.63], // C#dim/aug tenso
+            [130.81, 155.56, 196.00, 261.63], // Cm
+            [123.47, 174.61, 185.00, 233.08]  // B dim/tritono
+          ]
+        },
+        adventure: {
+          tempoMs: 1120,
+          wave: "sine",
+          padGain: 0.02,
+          pulseGain: 0.015,
+          filterFreq: 880,
+          chords: [
+            [293.66, 369.99, 440.00, 587.33], // D
+            [246.94, 293.66, 369.99, 440.00], // Bm7
+            [196.00, 246.94, 293.66, 369.99], // Gmaj7
+            [220.00, 277.18, 329.63, 440.00]  // A
+          ]
+        }
+      },
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.0001;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+        return true;
+      },
+
+      playStep() {
+        if (!this.ctx || !this.mood || !musicEnabled) return;
+        const cfg = this.moods[this.mood];
+        const now = this.ctx.currentTime;
+        const chord = cfg.chords[this.step % cfg.chords.length];
+        const duration = (cfg.tempoMs / 1000) * 1.35;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(cfg.filterFreq, now);
+        filter.connect(this.masterGain);
+
+        chord.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const noteGain = this.ctx.createGain();
+          osc.type = i === 0 ? "sine" : cfg.wave;
+          osc.frequency.setValueAtTime(freq, now);
+
+          const peak = i === 0 ? cfg.padGain : cfg.pulseGain;
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.exponentialRampToValueAtTime(peak, now + 0.18);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(noteGain);
+          noteGain.connect(filter);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+
+        this.step++;
+      },
+
+      start(moodName) {
+        if (!musicEnabled) return;
+        if (!this.ensureContext()) return;
+
+        const nextMood = this.moods[moodName] ? moodName : "calm";
+        const moodChanged = this.mood !== nextMood;
+        this.mood = nextMood;
+
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(1.0, now + 0.35);
+
+        if (moodChanged || !this.intervalId) {
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+          }
+          this.step = 0;
+          this.playStep();
+          this.intervalId = setInterval(() => this.playStep(), this.moods[this.mood].tempoMs);
+        }
+      },
+
+      stop() {
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+          this.intervalId = null;
+        }
+        if (this.ctx && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
+          this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        }
+        this.mood = null;
+      }
+    };
+
+    function getMoodForSlideNumber(slideNum) {
+      const calmSlides = new Set([5, 6, 16, 18, 20, 21, 31, 32, 36, 40, 41]);
+      const tensionSlides = new Set([2, 3, 7, 8, 10, 11, 13, 14, 22, 23, 25, 26, 27, 28, 30, 33, 35, 37, 38, 39]);
+      if (calmSlides.has(slideNum)) return "calm";
+      if (tensionSlides.has(slideNum)) return "tension";
+      return "adventure";
+    }
+
+    function updateMusicButtonUI() {
+      musicBtn.classList.toggle("active", musicEnabled);
+      musicBtn.textContent = musicEnabled ? "🎵 Música: ON" : "🔇 Música: OFF";
+    }
+
+    function toggleMusicManual() {
+      musicEnabled = !musicEnabled;
+      updateMusicButtonUI();
+      if (!musicEnabled) {
+        ambientAudio.stop();
+      } else {
+        const activeSlide = slides[current];
+        const slideNum = Number(activeSlide?.dataset.slide || current + 1);
+        ambientAudio.start(getMoodForSlideNumber(slideNum));
+      }
+    }
+
+    function buildSlideDropdown() {
+      slideDropdown.innerHTML = "";
+      slides.forEach((slide, idx) => {
+        const title = slide.querySelector(".slide-title")?.innerText || `Diapositiva ${idx + 1}`;
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "dropdown-item";
+        item.dataset.index = idx;
+        item.innerHTML = `<span class="dropdown-num">${String(idx + 1).padStart(2, "0")}.</span><span>${title}</span>`;
+        item.addEventListener("click", () => {
+          goToSlide(idx);
+          closeSlideMenu();
+        });
+        slideDropdown.appendChild(item);
+      });
+    }
+
+    function syncDropdownActive() {
+      const items = slideDropdown.querySelectorAll(".dropdown-item");
+      items.forEach((item, idx) => {
+        item.classList.toggle("active", idx === current);
+      });
+    }
+
+    function openSlideMenu() {
+      slideDropdown.classList.add("open");
+      menuBtn.classList.add("open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSlideMenu() {
+      slideDropdown.classList.remove("open");
+      menuBtn.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleSlideMenu(event) {
+      event.stopPropagation();
+      if (slideDropdown.classList.contains("open")) {
+        closeSlideMenu();
+      } else {
+        openSlideMenu();
+      }
+    }
+
+    function initMobileQuadBackgrounds() {
+      document.querySelectorAll(".quad-tile").forEach(tile => {
+        const img = tile.querySelector("img");
+        if (img && img.getAttribute("src")) {
+          tile.style.backgroundImage = `url("${img.getAttribute("src")}")`;
+        }
+      });
+    }
 
     function resetSpeechUI() {
       speakBtn.classList.remove("speaking");
@@ -2356,6 +3086,7 @@
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
+      ambientAudio.stop();
       resetSpeechUI();
     }
 
@@ -2365,6 +3096,9 @@
       }
 
       const activeSlide = slides[current];
+      const slideNum = Number(activeSlide.dataset.slide || current + 1);
+      ambientAudio.start(getMoodForSlideNumber(slideNum));
+
       const title = activeSlide.querySelector(".slide-title")?.innerText || "";
       const lead = activeSlide.querySelector(".slide-lead")?.innerText || "";
       const cards = Array.from(activeSlide.querySelectorAll(".point-card"))
@@ -2406,6 +3140,7 @@
             counter.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
             prevBtn.disabled = current === 0;
             nextBtn.disabled = current === slides.length - 1;
+            syncDropdownActive();
             startReadingCurrentSlide();
           }, 800);
         } else {
@@ -2449,17 +3184,31 @@
       counter.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
+      syncDropdownActive();
     }
 
-    function changeSlide(step) {
-      const next = current + step;
-      if (next >= 0 && next < slides.length) {
-        current = next;
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        current = index;
         updateDeck();
       }
     }
 
+    function changeSlide(step) {
+      goToSlide(current + step);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("navMenuWrapper").contains(e.target)) {
+        closeSlideMenu();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSlideMenu();
+        return;
+      }
       if (e.key === "ArrowRight") changeSlide(1);
       if (e.key === "ArrowLeft") changeSlide(-1);
     });
@@ -2468,6 +3217,9 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
+    buildSlideDropdown();
+    initMobileQuadBackgrounds();
+    updateMusicButtonUI();
     updateDeck();
   </script>
 </body>
