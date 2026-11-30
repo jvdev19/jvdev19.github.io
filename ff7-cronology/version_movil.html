@@ -530,10 +530,11 @@
         gap: 14px;
       }
 
+      /* Formato original para las diapositivas 1 a 29 inclusive en móvil */
       .quad-tile {
         display: block;
         width: 100%;
-        aspect-ratio: 4 / 3;
+        min-height: 210px;
         border-radius: 12px;
         border: 1px solid var(--border-subtle);
         background-color: #070e1a;
@@ -550,9 +551,10 @@
       .quad-tile.bl { background-position: 0% 100%; }
       .quad-tile.br { background-position: 100% 100%; }
 
-      /* Ajustes ad hoc en móvil para slides 30 a 41 */
+      /* Nuevo formato de proporción a partir de la diapositiva 30 en móvil */
       .slide[data-slide="30"] .quad-tile {
         aspect-ratio: 10 / 9;
+        min-height: 0;
       }
       .slide[data-slide="31"] .quad-tile,
       .slide[data-slide="32"] .quad-tile,
@@ -564,8 +566,12 @@
       .slide[data-slide="38"] .quad-tile,
       .slide[data-slide="39"] .quad-tile,
       .slide[data-slide="40"] .quad-tile,
-      .slide[data-slide="41"] .quad-tile {
+      .slide[data-slide="41"] .quad-tile,
+      .slide[data-slide="42"] .quad-tile,
+      .slide[data-slide="43"] .quad-tile,
+      .slide[data-slide="44"] .quad-tile {
         aspect-ratio: 4 / 3;
+        min-height: 0;
       }
 
       .deck-footer {
@@ -611,7 +617,7 @@
         <span class="saga-badge">Final Fantasy VII · Cronología</span>
         <nav class="slide-dropdown" id="slideDropdown" aria-label="Índice de diapositivas"></nav>
       </div>
-      <span class="slide-counter" id="slideCounter">Diapositiva 1 / 41</span>
+      <span class="slide-counter" id="slideCounter">Diapositiva 1 / 44</span>
       <div class="header-controls">
         <button class="audio-btn music-btn active" id="musicBtn" type="button" onclick="toggleMusicManual()">🎵 Música: ON</button>
         <button class="audio-btn" id="speakBtn" onclick="toggleSpeech(false)">🔊 Leer diapositiva</button>
@@ -2833,6 +2839,168 @@
       </div>
     </section>
 
+    <!-- DIAPOSITIVA 42: EL RÍO DE CORRIENTE VITAL, LOS GI Y LA MATERIA NEGRA -->
+    <section class="slide" data-slide="42">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">42 · La Cueva de los Gi</span>
+          <h1 class="slide-title">La Corriente Vital, la tribu Gi y la Materia Negra</h1>
+          <p class="slide-lead">
+            Tras la victoria de Red XIII, el espíritu de los Gi conduce al grupo por un río de Corriente Vital hasta un santuario oculto y revela el origen de la Materia Negra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Travesía en barca por la Corriente Vital</h3>
+            <p>
+              Tras salir victorioso de la batalla, <strong>Red XIII</strong> y el grupo son guiados en barca por un espíritu de los <strong>Gi</strong> a través de un río de <strong>Corriente Vital</strong> hacia una zona secreta donde habitan los <strong>Gi</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La estatua gigante y la Materia Negra</h3>
+            <p>
+              Al bajar de la barca llegan a una zona tribal con una estatua gigante de los <strong>Gi</strong> que sostiene la <strong>Materia Negra</strong>; el espíritu <strong>Guineatak</strong> explica que los <strong>Cetra</strong> despojaron a su raza del ciclo vital de la <strong>Corriente Vital</strong> convirtiéndolos en fantasmas permanentes incapaces de morir, por lo que crearon la <strong>Materia Negra</strong> para invocar a <strong>Meteorito</strong>, destruir el planeta y liberarse de esa condena.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Petición sobre el Templo de los Ancianos</h3>
+            <p>
+              <strong>Guineatak</strong> pide al grupo que acuda a buscar la <strong>Materia Negra</strong> al <strong>Templo de los Ancianos</strong>, confiando en que si la última descendiente de los <strong>Ancianos</strong> les concede ese favor podrá abrirse camino a una reconciliación entre la tribu <strong>Gi</strong> y los <strong>Ancianos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Decisión cautelosa del grupo</h3>
+            <p>
+              Aunque el grupo se muestra reticente ante la petición, coincide en que es evidente que deben ir a investigar la <strong>Materia Negra</strong> al tratarse de un arma extremadamente poderosa y peligrosa para el planeta.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide42.jpg" alt="El grupo y Red XIII guiados en barca por un espíritu Gi a lo largo de un río de Corriente Vital hacia una zona secreta" /></div>
+            <div class="quad-tile tr"><img src="slide42.jpg" alt="Zona tribal con una estatua gigante de los Gi sosteniendo la Materia Negra mientras Guineatak explica su maldición" /></div>
+            <div class="quad-tile bl"><img src="slide42.jpg" alt="Guineatak pidiendo ir al Templo de los Ancianos para buscar una posible reconciliación con los Ancianos" /></div>
+            <div class="quad-tile br"><img src="slide42.jpg" alt="El grupo reticente pero decidido a investigar la Materia Negra por su enorme peligro para el planeta" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 43: PARTIDA DE CAÑÓN COSMO Y NIBELHEIM RECONSTRUIDA -->
+    <section class="slide" data-slide="43">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">43 · Regreso y Nibelheim</span>
+          <h1 class="slide-title">Partida de Cañón Cosmo y el enigma de Nibelheim</h1>
+          <p class="slide-lead">
+            Camino al Templo de los Ancianos, el grupo necesita la Piedra Angular de Gold Saucer y se topa con una Nibelheim reconstruida bajo la sombra de Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. El grupo deja Cañón Cosmo</h3>
+            <p>
+              El <strong>buggy</strong> se aleja de <strong>Cañón Cosmo</strong> planificando su destino hacia el <strong>Templo de los Ancianos</strong>, mientras <strong>Cait Sith</strong> advierte que necesitan la <strong>Piedra Angular</strong> para abrirlo y que la tiene <strong>Dio</strong> en <strong>Gold Saucer</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Nibelheim reconstruida</h3>
+            <p>
+              De camino de vuelta a <strong>Gold Saucer</strong>, el grupo hace una parada sorprendente en el pueblo de <strong>Nibelheim</strong>, al que observan desde el <strong>buggy</strong> atónitos y deciden detenerse.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Túnicas negras en Nibelheim</h3>
+            <p>
+              Al entrar en <strong>Nibelheim</strong>, ven que el pueblo está intacto, aunque no reconocen a nadie entre los ciudadanos y reparan en que hay varias personas de <strong>túnicas negras</strong> por la localidad.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Miembros de Shinra infiltrados</h3>
+            <p>
+              <strong>Cait Sith</strong> habla con la gente del ayuntamiento de este <strong>Nibelheim</strong> reconstruido y le confiesan que lo reconstruyó <strong>Shinra</strong> tras la tragedia para ocultarla a la opinión pública, convirtiéndose además, desde la aparición de las <strong>túnicas negras</strong>, en un lugar para observar su comportamiento desde una perspectiva científica.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide43.jpg" alt="El grupo alejándose en buggy de Cañón Cosmo hacia el Templo de los Ancianos mientras Cait Sith advierte sobre la Piedra Angular de Dio" /></div>
+            <div class="quad-tile tr"><img src="slide43.jpg" alt="Cloud y Tifa en primer plano en el buggy preocupados mirando a Nibelheim reconstruida al fondo" /></div>
+            <div class="quad-tile bl"><img src="slide43.jpg" alt="El grupo entrando en Nibelheim intacto sin reconocer a los vecinos y viendo personas de túnicas negras" /></div>
+            <div class="quad-tile br"><img src="slide43.jpg" alt="Cait Sith hablando en el ayuntamiento de Nibelheim sobre la reconstrucción de Shinra y la observación científica de las túnicas negras" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 44: MANSIÓN SHINRA, LUCRECIA Y VINCENT -->
+    <section class="slide" data-slide="44">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">44 · Mansión Shinra</span>
+          <h1 class="slide-title">La Mansión Shinra, Lucrecia y la unión de Vincent</h1>
+          <p class="slide-lead">
+            Al investigar las túnicas negras en la Mansión Shinra, el grupo despierta a Vincent en el sótano y conoce el trágico destino de Lucrecia y su vínculo con Sefirot.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Investigando la Mansión Shinra en Nibelheim</h3>
+            <p>
+              El grupo decide entrar en la <strong>Mansión Shinra</strong> de <strong>Nibelheim</strong> para investigar tras ver a varias personas de <strong>túnicas negras</strong> rondando por allí.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La tumba en el sótano</h3>
+            <p>
+              Cuando el grupo baja al sótano de la mansión, descubre una <strong>tumba</strong> y se acerca a ella.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Vincent, ex-Turco penitente</h3>
+            <p>
+              La tumba se abre de repente y conocen a <strong>Vincent</strong>, un <strong>ex-Turco</strong> que se encerró en un largo letargo por considerar que no pudo proteger a una mujer llamada <strong>Lucrecia</strong>, quien —según cuenta— fue la mujer que dio a luz a <strong>Sefirot</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Deseo de venganza contra Hojo</h3>
+            <p>
+              <strong>Vincent</strong> pregunta al grupo si es probable cruzarse con el <strong>profesor Hojo</strong> si viaja con ellos y, al saber que es muy posible, decide unirse porque fue <strong>Hojo</strong> quien dirigió el <strong>Proyecto Jenova</strong> y quiere vengarse por lo que le hicieron a <strong>Lucrecia</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="quad-grid">
+            <div class="quad-tile tl"><img src="slide44.jpg" alt="El grupo entrando en la Mansión Shinra de Nibelheim para investigar tras ver túnicas negras" /></div>
+            <div class="quad-tile tr"><img src="slide44.jpg" alt="El grupo bajando al sótano de la mansión y acercándose a una tumba" /></div>
+            <div class="quad-tile bl"><img src="slide44.jpg" alt="La tumba abriéndose y Vincent contando su pasado como ex-Turco y la historia de Lucrecia y Sefirot" /></div>
+            <div class="quad-tile br"><img src="slide44.jpg" alt="Vincent preguntando por el profesor Hojo y decidiendo unirse al grupo para vengarse por Lucrecia" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="deck-footer">
       <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
       <span class="hint">Usa las flechas ← → del teclado para navegar</span>
@@ -2871,10 +3039,10 @@
           pulseGain: 0.014,
           filterFreq: 760,
           chords: [
-            [261.63, 329.63, 392.00, 493.88], // Cmaj7
-            [220.00, 261.63, 329.63, 392.00], // Am7
-            [174.61, 220.00, 261.63, 349.23], // Fmaj7
-            [196.00, 246.94, 293.66, 392.00]  // G6
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 349.23],
+            [196.00, 246.94, 293.66, 392.00]
           ]
         },
         tension: {
@@ -2884,10 +3052,10 @@
           pulseGain: 0.02,
           filterFreq: 520,
           chords: [
-            [146.83, 174.61, 220.00, 277.18], // Dm(maj7) tenso
-            [138.59, 174.61, 207.65, 261.63], // C#dim/aug tenso
-            [130.81, 155.56, 196.00, 261.63], // Cm
-            [123.47, 174.61, 185.00, 233.08]  // B dim/tritono
+            [146.83, 174.61, 220.00, 277.18],
+            [138.59, 174.61, 207.65, 261.63],
+            [130.81, 155.56, 196.00, 261.63],
+            [123.47, 174.61, 185.00, 233.08]
           ]
         },
         adventure: {
@@ -2897,10 +3065,10 @@
           pulseGain: 0.015,
           filterFreq: 880,
           chords: [
-            [293.66, 369.99, 440.00, 587.33], // D
-            [246.94, 293.66, 369.99, 440.00], // Bm7
-            [196.00, 246.94, 293.66, 369.99], // Gmaj7
-            [220.00, 277.18, 329.63, 440.00]  // A
+            [293.66, 369.99, 440.00, 587.33],
+            [246.94, 293.66, 369.99, 440.00],
+            [196.00, 246.94, 293.66, 369.99],
+            [220.00, 277.18, 329.63, 440.00]
           ]
         }
       },
@@ -2993,7 +3161,7 @@
 
     function getMoodForSlideNumber(slideNum) {
       const calmSlides = new Set([5, 6, 16, 18, 20, 21, 31, 32, 36, 40, 41]);
-      const tensionSlides = new Set([2, 3, 7, 8, 10, 11, 13, 14, 22, 23, 25, 26, 27, 28, 30, 33, 35, 37, 38, 39]);
+      const tensionSlides = new Set([2, 3, 7, 8, 10, 11, 13, 14, 22, 23, 25, 26, 27, 28, 30, 33, 35, 37, 38, 39, 42, 44]);
       if (calmSlides.has(slideNum)) return "calm";
       if (tensionSlides.has(slideNum)) return "tension";
       return "adventure";
