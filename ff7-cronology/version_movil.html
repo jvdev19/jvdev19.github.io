@@ -530,11 +530,11 @@
         gap: 14px;
       }
 
-      /* Formato original para las diapositivas 1 a 29 inclusive en móvil */
+      /* Estilo 1 (16:9): diapositivas 1 a 29 inclusive */
       .quad-tile {
         display: block;
         width: 100%;
-        min-height: 210px;
+        aspect-ratio: 16 / 9;
         border-radius: 12px;
         border: 1px solid var(--border-subtle);
         background-color: #070e1a;
@@ -551,11 +551,12 @@
       .quad-tile.bl { background-position: 0% 100%; }
       .quad-tile.br { background-position: 100% 100%; }
 
-      /* Nuevo formato de proporción a partir de la diapositiva 30 en móvil */
+      /* Estilo 2: diapositiva 30 */
       .slide[data-slide="30"] .quad-tile {
         aspect-ratio: 10 / 9;
-        min-height: 0;
       }
+
+      /* Estilo 3 (4:3): diapositiva 31 en adelante */
       .slide[data-slide="31"] .quad-tile,
       .slide[data-slide="32"] .quad-tile,
       .slide[data-slide="33"] .quad-tile,
@@ -571,7 +572,6 @@
       .slide[data-slide="43"] .quad-tile,
       .slide[data-slide="44"] .quad-tile {
         aspect-ratio: 4 / 3;
-        min-height: 0;
       }
 
       .deck-footer {
