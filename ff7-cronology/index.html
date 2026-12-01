@@ -46,6 +46,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
     }
 
     /* Cabecera */
@@ -53,10 +54,104 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 9px 24px;
       background: rgba(5, 10, 18, 0.75);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .menu-btn {
+      background: rgba(56, 232, 255, 0.1);
+      color: var(--mako-cyan);
+      border: 1px solid var(--mako-cyan);
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover,
+    .menu-btn.open {
+      background: var(--mako-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 12px var(--mako-glow);
+    }
+
+    .slide-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(360px, 86vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #071120;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 20px var(--mako-glow);
+      padding: 6px;
+      z-index: 50;
+    }
+
+    .slide-dropdown.open {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(56, 232, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .dropdown-item.active {
+      background: rgba(78, 242, 178, 0.16);
+      color: var(--mako-green);
+      font-weight: 600;
+    }
+
+    .dropdown-num {
+      color: var(--mako-cyan);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .dropdown-item.active .dropdown-num {
+      color: var(--mako-green);
     }
 
     .saga-badge {
@@ -70,7 +165,7 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
     }
 
     .audio-btn {
@@ -82,6 +177,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -96,13 +192,50 @@
       box-shadow: 0 0 14px rgba(78, 242, 178, 0.45);
     }
 
+    .auto-btn {
+      background: rgba(56, 232, 255, 0.12);
+      color: var(--mako-cyan);
+      border: 1px solid var(--mako-cyan);
+    }
+
+    .auto-btn:hover {
+      background: var(--mako-cyan);
+      color: var(--bg-dark);
+    }
+
+    .auto-btn.speaking {
+      background: var(--mako-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 14px var(--mako-glow);
+    }
+
+    .music-btn {
+      background: rgba(155, 179, 207, 0.1);
+      color: var(--text-muted);
+      border: 1px solid rgba(155, 179, 207, 0.45);
+    }
+
+    .music-btn:hover {
+      background: rgba(155, 179, 207, 0.22);
+      color: #ffffff;
+    }
+
+    .music-btn.active {
+      background: rgba(78, 242, 178, 0.16);
+      color: var(--mako-green);
+      border-color: var(--mako-green);
+      box-shadow: 0 0 10px rgba(78, 242, 178, 0.25);
+    }
+
     .slide-counter {
       font-size: 0.86rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-left: 6px;
     }
 
-    /* Diapositiva: Bloque de texto estrecho a la izquierda + Gran espacio para las 4 imágenes a la derecha */
+    /* Diapositiva: Bloque de texto estrecho a la izquierda + Gran espacio visual a la derecha */
     .slide {
       display: none;
       flex: 1;
@@ -208,7 +341,7 @@
       font-weight: 600;
     }
 
-    /* Columna derecha: Área amplia para las 4 imágenes */
+    /* Columna derecha: Escritorio = imagen única (.desktop-media); Móvil = cuadrantes (.quad-grid) */
     .media-column {
       display: flex;
       flex-direction: column;
@@ -233,7 +366,16 @@
       padding: 6px;
     }
 
-    .media-frame img {
+    .desktop-media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .desktop-media img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
@@ -243,11 +385,16 @@
       display: block;
     }
 
+    .quad-grid {
+      display: none;
+    }
+
     /* Pie de navegación */
     .deck-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 9px 24px;
       background: rgba(5, 10, 18, 0.75);
       border-top: 1px solid var(--border-subtle);
@@ -263,6 +410,7 @@
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -280,13 +428,190 @@
     .hint {
       font-size: 0.8rem;
       color: var(--text-muted);
+      text-align: center;
     }
 
+    /* Versión responsive: se oculta la imagen única de escritorio y se activan los quadtiles recortados */
     @media (max-width: 960px) {
-      body { height: auto; overflow-y: auto; }
-      .deck-container { height: auto; min-height: 96vh; }
-      .slide.active { grid-template-columns: 1fr; }
-      .media-frame { max-height: 560px; }
+      body {
+        height: auto;
+        overflow-y: auto;
+        padding: 8px;
+      }
+
+      .deck-container {
+        width: 100%;
+        height: auto;
+        min-height: 96vh;
+        border-radius: 14px;
+      }
+
+      .deck-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+
+      .header-left {
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 160px;
+      }
+
+      .saga-badge {
+        font-size: 0.72rem;
+        letter-spacing: 1.2px;
+        line-height: 1.25;
+      }
+
+      .slide-counter {
+        font-size: 0.76rem;
+        margin-left: 0;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .audio-btn {
+        flex: 1 1 0;
+        font-size: 0.74rem;
+        padding: 6px 8px;
+        text-align: center;
+      }
+
+      .slide {
+        padding: 14px 14px 18px;
+        gap: 16px;
+      }
+
+      .slide.active {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .slide-title {
+        font-size: 1.22rem;
+        line-height: 1.2;
+      }
+
+      .slide-lead {
+        font-size: 0.84rem;
+      }
+
+      .point-card {
+        padding: 8px 11px;
+      }
+
+      .point-card h3 {
+        font-size: 0.84rem;
+      }
+
+      .point-card p {
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
+
+      .desktop-media {
+        display: none;
+      }
+
+      .media-frame {
+        max-height: none;
+        height: auto;
+        padding: 4px 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      .quad-grid {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      /* Estilo 1 (16:9): diapositivas 1 a 29 inclusive */
+      .quad-tile {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        border: 1px solid var(--border-subtle);
+        background-color: #070e1a;
+        background-repeat: no-repeat;
+        background-size: 200% 200%;
+        overflow: hidden;
+      }
+
+      .quad-tile.tl { background-position: 0% 0%; }
+      .quad-tile.tr { background-position: 100% 0%; }
+      .quad-tile.bl { background-position: 0% 100%; }
+      .quad-tile.br { background-position: 100% 100%; }
+
+      /* Estilo 2: diapositiva 30 */
+      .slide[data-slide="30"] .quad-tile {
+        aspect-ratio: 10 / 9;
+      }
+
+      /* Estilo 3 (4:3): diapositiva 31 en adelante */
+      .slide[data-slide="31"] .quad-tile,
+      .slide[data-slide="32"] .quad-tile,
+      .slide[data-slide="33"] .quad-tile,
+      .slide[data-slide="34"] .quad-tile,
+      .slide[data-slide="35"] .quad-tile,
+      .slide[data-slide="36"] .quad-tile,
+      .slide[data-slide="37"] .quad-tile,
+      .slide[data-slide="38"] .quad-tile,
+      .slide[data-slide="39"] .quad-tile,
+      .slide[data-slide="40"] .quad-tile,
+      .slide[data-slide="41"] .quad-tile,
+      .slide[data-slide="42"] .quad-tile,
+      .slide[data-slide="43"] .quad-tile,
+      .slide[data-slide="44"] .quad-tile,
+      .slide[data-slide="45"] .quad-tile,
+      .slide[data-slide="46"] .quad-tile,
+      .slide[data-slide="47"] .quad-tile,
+      .slide[data-slide="48"] .quad-tile,
+      .slide[data-slide="49"] .quad-tile {
+        aspect-ratio: 4 / 3;
+      }
+
+      .deck-footer {
+        padding: 10px 14px;
+      }
+
+      .nav-btn {
+        font-size: 0.78rem;
+        padding: 6px 12px;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .saga-badge {
+        font-size: 0.68rem;
+        letter-spacing: 0.8px;
+      }
+
+      .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .audio-btn {
+        width: 100%;
+        font-size: 0.75rem;
+        padding: 6px 10px;
+      }
     }
   </style>
 </head>
@@ -294,15 +619,21 @@
 
   <main class="deck-container">
     <header class="deck-header">
-      <span class="saga-badge">Final Fantasy VII · Cronología</span>
+      <div class="header-left" id="navMenuWrapper">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir índice de diapositivas" aria-expanded="false" onclick="toggleSlideMenu(event)">☰</button>
+        <span class="saga-badge">Final Fantasy VII · Cronología</span>
+        <nav class="slide-dropdown" id="slideDropdown" aria-label="Índice de diapositivas"></nav>
+      </div>
+      <span class="slide-counter" id="slideCounter">Diapositiva 1 / 49</span>
       <div class="header-controls">
-        <button class="audio-btn" id="speakBtn" onclick="toggleSpeech()">🔊 Leer diapositiva</button>
-        <span class="slide-counter" id="slideCounter">Diapositiva 1 / 7</span>
+        <button class="audio-btn music-btn active" id="musicBtn" type="button" onclick="toggleMusicManual()">🎵 Música: ON</button>
+        <button class="audio-btn" id="speakBtn" onclick="toggleSpeech(false)">🔊 Leer diapositiva</button>
+        <button class="audio-btn auto-btn" id="autoPlayBtn" onclick="toggleSpeech(true)">⏩ Autorreproducción</button>
       </div>
     </header>
 
     <!-- DIAPOSITIVA 01: EL ORIGEN EN MIDGAR -->
-    <section class="slide active">
+    <section class="slide active" data-slide="1">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">01 · Prólogo en Midgar</span>
@@ -345,13 +676,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide01.jpg" alt="Cloud llega a Midgar, infancia en Nibelheim, reencuentro con Tifa y misión en el Reactor 1" />
+          <div class="desktop-media">
+            <img src="slide01.jpg" alt="Un mercenario en Midgar" />
+          </div>
+          <div class="quad-grid" data-img="slide01.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud llega a Midgar"></div>
+            <div class="quad-tile tr" role="img" aria-label="Infancia en Nibelheim con Tifa"></div>
+            <div class="quad-tile bl" role="img" aria-label="Reencuentro y propuesta de Avalancha"></div>
+            <div class="quad-tile br" role="img" aria-label="Misión en el Reactor 1"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 02: SHINRA, LA CORRIENTE VITAL Y AVALANCHA -->
-    <section class="slide">
+    <section class="slide" data-slide="2">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">02 · El Conflicto Central</span>
@@ -394,13 +733,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide02.jpg" alt="Torre de Shinra, extracción de Mako, Corriente Vital y sabotaje de Avalancha" />
+          <div class="desktop-media">
+            <img src="slide02.jpg" alt="Shinra, Mako y Avalancha" />
+          </div>
+          <div class="quad-grid" data-img="slide02.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Torre de Shinra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Extracción de energía Mako"></div>
+            <div class="quad-tile bl" role="img" aria-label="La Corriente Vital del planeta"></div>
+            <div class="quad-tile br" role="img" aria-label="Sabotaje de Avalancha"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 03: SEGUNDA MISIÓN Y ENCUENTRO CON AERIS -->
-    <section class="slide">
+    <section class="slide" data-slide="3">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">03 · Los Suburbios y Aeris</span>
@@ -443,13 +790,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide03.jpg" alt="Segunda misión con Avalancha, explosión del reactor, caída a la iglesia y encuentro con Aeris" />
+          <div class="desktop-media">
+            <img src="slide03.jpg" alt="Caída desde el reactor y encuentro con Aeris" />
+          </div>
+          <div class="quad-grid" data-img="slide03.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Segunda misión con Avalancha"></div>
+            <div class="quad-tile tr" role="img" aria-label="Explosión y caída desde el reactor"></div>
+            <div class="quad-tile bl" role="img" aria-label="Iglesia en ruinas con flores amarillas"></div>
+            <div class="quad-tile br" role="img" aria-label="Encuentro con Aeris"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 04: LOS CETRA, AERIS Y EL INTERÉS DE SHINRA -->
-    <section class="slide">
+    <section class="slide" data-slide="4">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">04 · Los Cetra y Shinra</span>
@@ -492,13 +847,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide04.jpg" alt="Antiguos Cetra, conexión con la Corriente Vital, Aeris como última superviviente y persecución de Shinra" />
+          <div class="desktop-media">
+            <img src="slide04.jpg" alt="Aeris, los Ancianos y la obsesión de Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide04.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Antiguos Cetra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Conexión con la Corriente Vital"></div>
+            <div class="quad-tile bl" role="img" aria-label="Aeris como última superviviente"></div>
+            <div class="quad-tile br" role="img" aria-label="Persecución de Shinra"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 05: HUIDA DE SHINRA Y ELMYRA -->
-    <section class="slide">
+    <section class="slide" data-slide="5">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">05 · La Huida y Elmyra</span>
@@ -541,13 +904,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide05.jpg" alt="Cautiverio en Shinra, huida junto a su madre enferma, encuentro con Elmyra en el Sector 7 y adopción de Aeris" />
+          <div class="desktop-media">
+            <img src="slide05.jpg" alt="Escape de Shinra y nueva familia" />
+          </div>
+          <div class="quad-grid" data-img="slide05.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cautiverio en Shinra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Huida junto a su madre enferma"></div>
+            <div class="quad-tile bl" role="img" aria-label="Encuentro con Elmyra en el Sector 7"></div>
+            <div class="quad-tile br" role="img" aria-label="Adopción de Aeris por Elmyra"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 06: CASA DE AERIS Y EL PARQUE -->
-    <section class="slide">
+    <section class="slide" data-slide="6">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">06 · Noche en los Suburbios</span>
@@ -590,13 +961,21 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide06.jpg" alt="Cloud y Aeris en casa de Elmyra, salida nocturna de Cloud, encuentro camino al Sector 7 y charla en el parque" />
+          <div class="desktop-media">
+            <img src="slide06.jpg" alt="Casa de Aeris y charla en el parque" />
+          </div>
+          <div class="quad-grid" data-img="slide06.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud y Aeris en casa de Elmyra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Salida nocturna de Cloud"></div>
+            <div class="quad-tile bl" role="img" aria-label="Encuentro camino al Sector 7"></div>
+            <div class="quad-tile br" role="img" aria-label="Charla en el parque"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- DIAPOSITIVA 07: DON CORNEO Y LA PLACA DEL SECTOR 7 -->
-    <section class="slide">
+    <section class="slide" data-slide="7">
       <div class="text-column">
         <div class="text-header">
           <span class="chapter-tag">07 · Don Corneo y el Sector 7</span>
@@ -639,7 +1018,2409 @@
 
       <div class="media-column">
         <div class="media-frame">
-          <img src="slide07.jpg" alt="Reencuentro con Tifa tras Don Corneo, espionaje a Avalancha, confesión y caída de la placa del Sector 7" />
+          <div class="desktop-media">
+            <img src="slide07.jpg" alt="La confesión y el plan de Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide07.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Reencuentro con Tifa tras Don Corneo"></div>
+            <div class="quad-tile tr" role="img" aria-label="Don Corneo espiando a Avalancha"></div>
+            <div class="quad-tile bl" role="img" aria-label="Interrogatorio a Don Corneo"></div>
+            <div class="quad-tile br" role="img" aria-label="Caída de la placa del Sector 7"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 08: BATALLA EN EL SECTOR 7 Y CAÍDA DEL PILAR -->
+    <section class="slide" data-slide="8">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">08 · El Pilar del Sector 7</span>
+          <h1 class="slide-title">Batalla desesperada y tragedia en el Sector 7</h1>
+          <p class="slide-lead">
+            Avalancha intenta frenar a Shinra para evitar el derrumbe, pero el golpe resulta devastador.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Defensa del pilar</h3>
+            <p>
+              <strong>Cloud</strong>, <strong>Tifa</strong> y <strong>Aeris</strong> llegan al <strong>Sector 7</strong> y se unen a <strong>Barret</strong>, <strong>Biggs</strong>, <strong>Wedge</strong> y <strong>Jessie</strong> contra <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Malheridos y rapto de Aeris</h3>
+            <p>
+              Con <strong>Biggs</strong>, <strong>Wedge</strong> y <strong>Jessie</strong> malheridos, raptan a <strong>Aeris</strong>, quien avisa de que dejó a <strong>Marlene</strong> en casa de <strong>Elmyra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El pilar cae sobre los suburbios</h3>
+            <p>
+              Avalancha no logra evitar que <strong>Shinra</strong> tire el pilar del <strong>Sector 7</strong>; <strong>Cloud</strong>, <strong>Tifa</strong> y <strong>Barret</strong> logran salvarse.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Pérdidas irreparables</h3>
+            <p>
+              <strong>Biggs</strong>, <strong>Wedge</strong> y <strong>Jessie</strong> mueren, junto a toda la población de los suburbios del <strong>Sector 7</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide08.jpg" alt="Batalla desesperada y tragedia en el Sector 7" />
+          </div>
+          <div class="quad-grid" data-img="slide08.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Llegada al Sector 7 y lucha de Avalancha contra Shinra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Biggs, Wedge y Jessie malheridos y rapto de Aeris"></div>
+            <div class="quad-tile bl" role="img" aria-label="Caída del pilar del Sector 7 y salvación de Cloud, Tifa y Barret"></div>
+            <div class="quad-tile br" role="img" aria-label="Tragedia y pérdida de Biggs, Wedge, Jessie y los suburbios"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 09: CASA DE ELMYRA, MARLENE Y DECISIÓN DE IR A POR SHINRA -->
+    <section class="slide" data-slide="9">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">09 · Casa de Elmyra y Marlene</span>
+          <h1 class="slide-title">Reencuentro con Marlene y decisión de ir a por Shinra</h1>
+          <p class="slide-lead">
+            Tras la tragedia, el grupo encuentra consuelo en Marlene y decide ir directo a por Shinra para rescatar a Aeris.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Apenados en casa de Elmyra</h3>
+            <p>
+              <strong>Barret</strong>, <strong>Cloud</strong> y <strong>Tifa</strong> llegan apenados a casa de <strong>Elmyra</strong> tras lo ocurrido en el Sector 7.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Alegría al ver a Marlene</h3>
+            <p>
+              <strong>Barret</strong> se reencuentra con <strong>Marlene</strong> y la alegría de volver a verla a salvo le ilumina el ánimo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Aviso a Elmyra sobre Aeris</h3>
+            <p>
+              El grupo habla con <strong>Elmyra</strong> y le comunica que <strong>Aeris</strong> ha sido raptada.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Asalto al edificio Shinra</h3>
+            <p>
+              Deciden asaltar el <strong>edificio Shinra</strong> para salvar a <strong>Aeris</strong> y enfrentarse a <strong>Shinra</strong> de una vez por todas.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide09.jpg" alt="Reencuentro con Marlene y decisión de ir a por Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide09.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Barret, Cloud y Tifa apenados en casa de Elmyra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Barret feliz al reencontrarse con Marlene"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo habla con Elmyra y le dice que Aeris ha sido raptada"></div>
+            <div class="quad-tile br" role="img" aria-label="Decisión de asaltar el edificio Shinra para salvar a Aeris y luchar contra Shinra"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 10: CAMINO A SHINRA, LOS ANCIANOS Y EL ECO DE SEFIROT -->
+    <section class="slide" data-slide="10">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">10 · Camino al Edificio Shinra</span>
+          <h1 class="slide-title">Camino al edificio Shinra y el eco de Sefirot</h1>
+          <p class="slide-lead">
+            Las preguntas sobre los Ancianos despiertan en Cloud un recuerdo inquietante antes de seguir adelante.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Infiltración para rescatar a Aeris</h3>
+            <p>
+              <strong>Cloud</strong>, <strong>Barret</strong> y <strong>Tifa</strong> deciden infiltrarse en el <strong>edificio Shinra</strong> para rescatar a <strong>Aeris</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Preguntas sobre los Ancianos</h3>
+            <p>
+              De camino, <strong>Barret</strong> pregunta por los <strong>Ancianos</strong>, ya que <strong>Elmyra</strong> les había contado que <strong>Aeris</strong> era la última y el motivo del interés de <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Dolor de cabeza y recuerdo</h3>
+            <p>
+              A <strong>Cloud</strong> le empieza a doler la cabeza y recuerda: <em>«Por mis venas corre la sangre de los Ancianos, soy el heredero legítimo de este planeta»</em>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. «Sefirot» y decisión de avanzar</h3>
+            <p>
+              <strong>Cloud</strong> se agarra la cabeza y murmura <strong>«Sefirot»</strong>; ante la preocupación de <strong>Tifa</strong> y <strong>Barret</strong>, se recompone y decide seguir adelante.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide10.jpg" alt="Camino al edificio Shinra y el eco de Sefirot" />
+          </div>
+          <div class="quad-grid" data-img="slide10.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud, Barret y Tifa deciden infiltrarse en el edificio Shinra para rescatar a Aeris"></div>
+            <div class="quad-tile tr" role="img" aria-label="Barret pregunta sobre los Ancianos tras lo que les contó Elmyra sobre Aeris y Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud con dolor de cabeza recordando las palabras sobre la sangre de los Ancianos y el heredero legítimo del planeta"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud se agarra la cabeza y dice Sefirot mientras Tifa y Barret se preocupan antes de seguir adelante"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 11: INFILTRACIÓN, LABORATORIO DE HOJO Y JENOVA -->
+    <section class="slide" data-slide="11">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">11 · El Laboratorio de Hojo</span>
+          <h1 class="slide-title">Asalto al edificio Shinra y el hallazgo de Jenova</h1>
+          <p class="slide-lead">
+            Al abrirse paso por los pisos superiores hasta el laboratorio de Hojo, Cloud sufre una perturbadora reacción ante Jenova.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Infiltración y ascenso</h3>
+            <p>
+              <strong>Cloud</strong>, <strong>Barret</strong> y <strong>Tifa</strong> asaltan el <strong>edificio Shinra</strong>, se infiltran y suben piso a piso hasta el <strong>laboratorio de Hojo</strong>, donde está cautiva <strong>Aeris</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Tanques y luz púrpura</h3>
+            <p>
+              Entre todos los tanques de agua y cápsulas del laboratorio, <strong>Cloud</strong> repara en una que emite un resplandor <strong>púrpura</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La criatura Jenova</h3>
+            <p>
+              Al asomarse a la cápsula, distingue en su interior a la criatura <strong>Jenova</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Flashbacks y dolor de cabeza</h3>
+            <p>
+              <strong>Cloud</strong> sufre uno de sus repentinos <strong>flashbacks</strong> y <strong>dolores de cabeza</strong>, pronunciando él mismo el nombre de <strong>Jenova</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide11.jpg" alt="Asalto al edificio Shinra y el hallazgo de Jenova" />
+          </div>
+          <div class="quad-grid" data-img="slide11.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud, Barret y Tifa asaltan el edificio Shinra y suben hacia el laboratorio de Hojo donde está Aeris"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cápsula con luz púrpura entre los tanques del laboratorio de Hojo"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud asomándose a la cápsula y viendo a la criatura Jenova"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud sufriendo un flashback y dolor de cabeza en el laboratorio"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 12: RESCATE DE AERIS, RED XIII, SALA PRESIDENCIAL Y CELDAS -->
+    <section class="slide" data-slide="12">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">12 · Sala Presidencial y Celdas</span>
+          <h1 class="slide-title">Rescate de Aeris, Red XIII y las celdas de Shinra</h1>
+          <p class="slide-lead">
+            Tras liberar a Aeris y conocer a Red XIII, el grupo cae en manos de Shinra y los Turcos antes de ser encerrado.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Rescate de Aeris y Red XIII</h3>
+            <p>
+              El grupo rescata a <strong>Aeris</strong> y conoce a <strong>Red XIII</strong>, a quien el profesor <strong>Hojo</strong> tenía encerrado como experimento.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Captura y sala presidencial</h3>
+            <p>
+              Todos son capturados por los soldados de <strong>Shinra</strong> y los <strong>Turcos</strong> y llevados a la <strong>sala presidencial</strong>, donde conocen al <strong>presidente Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Ambición por la Tierra Prometida</h3>
+            <p>
+              El <strong>presidente Shinra</strong> les habla de sus ambiciones por hallar la <strong>Tierra Prometida</strong> de las escrituras de los <strong>Ancianos</strong>, creyendo que rebosa <strong>Mako</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Traslado a las celdas</h3>
+            <p>
+              Tras la audiencia, el grupo es conducido y encerrado en las <strong>celdas</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide12.jpg" alt="Rescate de Aeris, Red XIII y las celdas de Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide12.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Rescate de Aeris y encuentro con Red XIII, experimento del profesor Hojo"></div>
+            <div class="quad-tile tr" role="img" aria-label="Grupo capturado por soldados Shinra y los Turcos llevado a la sala presidencial ante el presidente Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="Presidente Shinra hablando de su ambición por la Tierra Prometida y el Mako"></div>
+            <div class="quad-tile br" role="img" aria-label="Grupo llevado a las celdas"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 13: CELDAS ABIERTAS, MASACRE EN SHINRA Y PRESIDENTE ATRAVESADO -->
+    <section class="slide" data-slide="13">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">13 · La Noche de la Masacre</span>
+          <h1 class="slide-title">Celdas abiertas, masacre en Shinra y la espada de Sefirot</h1>
+          <p class="slide-lead">
+            Unos ruidos nocturnos despiertan al grupo y revelan un rastro de destrucción hasta el despacho presidencial.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Despertar y celdas abiertas</h3>
+            <p>
+              El grupo despierta en mitad de la noche en las <strong>celdas</strong> al oír ruidos extraños y comprueba, sorprendido, que las puertas están <strong>abiertas</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Masacre y fuga de Jenova</h3>
+            <p>
+              Al salir, ven que ha habido una <strong>masacre</strong> en el <strong>edificio Shinra</strong>; el tanque donde estaba <strong>Jenova</strong> está roto y la criatura parece haber escapado.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El presidente Shinra en su sala</h3>
+            <p>
+              Suben hasta la sala del <strong>presidente Shinra</strong> y lo encuentran con una <strong>espada clavada</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. La espada de Sefirot</h3>
+            <p>
+              <strong>Cloud</strong> identifica el arma como la <strong>espada de Sefirot</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide13.jpg" alt="Celdas abiertas, masacre en Shinra y la espada de Sefirot" />
+          </div>
+          <div class="quad-grid" data-img="slide13.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo despierta en mitad de la noche en las celdas por ruidos extraños y ve las celdas abiertas"></div>
+            <div class="quad-tile tr" role="img" aria-label="Masacre en el edificio Shinra y tanque de Jenova roto con la criatura aparentemente escapada"></div>
+            <div class="quad-tile bl" role="img" aria-label="Suben a la sala del presidente Shinra y lo encuentran con una espada clavada"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud identifica el arma como la espada de Sefirot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 14: HUIDA DEL EDIFICIO SHINRA Y PERSECUCIÓN EN MIDGAR -->
+    <section class="slide" data-slide="14">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">14 · Huida por Midgar</span>
+          <h1 class="slide-title">Escape de Shinra y persecución por las calles de Midgar</h1>
+          <p class="slide-lead">
+            Tras hallar al presidente muerto y la masacre en la torre, el grupo huye a toda velocidad bajo el acoso de Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Decisión de escapar</h3>
+            <p>
+              Tras descubrir el cadáver del <strong>presidente Shinra</strong> y la masacre en el edificio, el equipo ve escondido a un directivo de Shinra: <strong>Palmer</strong>. Lo capturan y <strong>Cloud</strong> le pregunta si ha visto a <strong>Sephiroth</strong>; Palmer afirma que lo vio y que dijo que no iba a entregarle el planeta a <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Robo de moto y camioneta</h3>
+            <p>
+              Tras hablar con él, el grupo decide que es momento de <strong>escapar</strong>, ya que pronto vendrán los guardias de Shinra a registrar el edificio. Acosados por los soldados de <strong>Shinra</strong>, <strong>Cloud</strong> roba una <strong>moto</strong> y el resto del equipo roba una <strong>camioneta</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Persecución en Midgar</h3>
+            <p>
+              Salen despavoridos por las calles de <strong>Midgar</strong> desatando una trepidante persecución con tropas de <strong>Shinra</strong> en moto detrás.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Consiguen salvarse</h3>
+            <p>
+              Pese al asedio en plena huida, el grupo logra <strong>salvarse</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide14.jpg" alt="Escape de Shinra y persecución por las calles de Midgar" />
+          </div>
+          <div class="quad-grid" data-img="slide14.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Decisión de escapar tras ver el cadáver del presidente Shinra, capturar a Palmer y saber que vienen guardias a registrar el edificio"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud roba una moto y el resto del equipo roba una camioneta perseguidos por soldados de Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="Huida por las calles de Midgar y persecución con tropas de Shinra en moto detrás"></div>
+            <div class="quad-tile br" role="img" aria-label="El grupo consigue salvarse"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 15: RUMBO AL MUNDO EXTERIOR -->
+    <section class="slide" data-slide="15">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">15 · Rumbo al Mundo Exterior</span>
+          <h1 class="slide-title">Preparativos para salir al mundo exterior</h1>
+          <p class="slide-lead">
+            Cada integrante encuentra un motivo para dejar Midgar y enfrentarse a lo que ocurre fuera.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Crisis por la espada de Sefirot</h3>
+            <p>
+              El grupo se prepara para salir al <strong>mundo exterior</strong>, ya que <strong>Cloud</strong> advierte que la espada de <strong>Sefirot</strong> clavada en el presidente de Shinra supone una <strong>crisis en el planeta</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Aeris y los Ancianos</h3>
+            <p>
+              <strong>Aeris</strong> quiere saber más sobre su pasado vinculada a los <strong>Ancianos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El regreso de Red XIII</h3>
+            <p>
+              <strong>Red XIII</strong> manifiesta su deseo de regresar a su <strong>ciudad natal</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Avalancha frente a Sefirot</h3>
+            <p>
+              <strong>Barret</strong> y <strong>Tifa</strong> continúan la misión de <strong>Avalancha</strong> para enfrentarse a <strong>Sefirot</strong>, convencidos de que si el planeta corre peligro deben actuar.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide15.jpg" alt="Preparativos para salir al mundo exterior" />
+          </div>
+          <div class="quad-grid" data-img="slide15.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Preparativos para salir al mundo exterior y advertencia de Cloud sobre la crisis en el planeta por la espada de Sefirot"></div>
+            <div class="quad-tile tr" role="img" aria-label="Aeris queriendo saber más sobre su pasado con los Ancianos"></div>
+            <div class="quad-tile bl" role="img" aria-label="Red XIII expresando su deseo de volver a su ciudad natal"></div>
+            <div class="quad-tile br" role="img" aria-label="Barret y Tifa prosiguiendo la misión de Avalancha para enfrentarse a Sefirot por el peligro del planeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 16: CAMINO A KALM Y LA MATERIA DE AERIS -->
+    <section class="slide" data-slide="16">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">16 · Camino a Kalm</span>
+          <h1 class="slide-title">Autostop hacia Kalm y la Materia de Aeris</h1>
+          <p class="slide-lead">
+            En su avance campo a través hacia Kalm, el viaje en coche da pie a hablar sobre el colgante de Aeris.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Campo a través hacia Kalm</h3>
+            <p>
+              El grupo avanza <strong>campo a través</strong> tras dejar <strong>Midgar</strong> y decide hacer su primera parada en <strong>Kalm</strong>, aún a varios kilómetros.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Autostop y coche del granjero</h3>
+            <p>
+              Haciendo <strong>autostop</strong> logran detener a un <strong>granjero</strong> y subir a su <strong>coche</strong> para llegar hasta <strong>Kalm</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Pregunta sobre el colgante</h3>
+            <p>
+              De camino, <strong>Cloud</strong> le pregunta a <strong>Aeris</strong> por la <strong>Materia</strong> que lleva como colgante en el pelo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Recuerdo de su madre</h3>
+            <p>
+              <strong>Aeris</strong> le cuenta que se la dio su <strong>madre</strong> antes de fallecer y que, hasta hoy, cree que <strong>no sirve para nada</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide16.jpg" alt="Autostop hacia Kalm y la Materia de Aeris" />
+          </div>
+          <div class="quad-grid" data-img="slide16.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo avanzando campo a través tras dejar Midgar con Kalm a varios kilómetros"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo haciendo autostop, parando a un granjero y subiendo a su coche hacia Kalm"></div>
+            <div class="quad-tile bl" role="img" aria-label="De camino a Kalm, Cloud preguntando a Aeris por la Materia que lleva como colgante en el pelo"></div>
+            <div class="quad-tile br" role="img" aria-label="Aeris explicando que se la dio su madre antes de morir y que cree que no sirve para nada"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 17: LLEGADA A KALM Y LOS HOMBRES DE MANTO NEGRO -->
+    <section class="slide" data-slide="17">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">17 · Llegada a Kalm</span>
+          <h1 class="slide-title">Recorrido por Kalm y los hombres de manto negro</h1>
+          <p class="slide-lead">
+            En Kalm llaman la atención figuras de manto negro que murmuran «reunión» y proceden de Midgar.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada y paseo por Kalm</h3>
+            <p>
+              El grupo llega a <strong>Kalm</strong> y da una vuelta por la ciudad.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Manto negro y tatuaje</h3>
+            <p>
+              Se fija en varias personas con <strong>manto negro</strong> y un <strong>tatuaje en el brazo derecho</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El murmullo de «reunión»</h3>
+            <p>
+              Esas personas murmuran repetidamente la palabra <strong>«reunión»</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Procedencia desde Midgar</h3>
+            <p>
+              Al hablar con vecinos del pueblo, les comentan que los hombres de <strong>manto negro</strong> han venido desde <strong>Midgar</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide17.jpg" alt="Recorrido por Kalm y los hombres de manto negro" />
+          </div>
+          <div class="quad-grid" data-img="slide17.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo llega a Kalm y da una vuelta por la ciudad"></div>
+            <div class="quad-tile tr" role="img" aria-label="Personas con manto negro y un tatuaje en el brazo derecho en Kalm"></div>
+            <div class="quad-tile bl" role="img" aria-label="Las personas con manto negro murmurando la palabra reunión"></div>
+            <div class="quad-tile br" role="img" aria-label="Habitantes de Kalm comentando que las personas con manto negro han venido desde Midgar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 18: EL PASADO DE CLOUD 1 -->
+    <section class="slide" data-slide="18">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 1</span>
+          <h1 class="slide-title">El sueño de Soldado y la leyenda de Sephiroth</h1>
+          <p class="slide-lead">
+            Reunidos en la posada de Kalm, Cloud comienza su relato sobre su ambición infantil y su admiración por Sephiroth.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Reunión en la posada de Kalm</h3>
+            <p>
+              El grupo se aloja en una <strong>posada de Kalm</strong> y <strong>Cloud</strong> les reúne a todos para contarles su historia, convencido de que necesitan contexto sobre <strong>Sephiroth</strong> y la <strong>crisis del planeta</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. El sueño de entrar en Soldado</h3>
+            <p>
+              <strong>Cloud</strong> les cuenta que desde pequeño siempre tuvo el sueño de convertirse en miembro de <strong>Soldado</strong>, la unidad militar de <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Misiones por el mundo</h3>
+            <p>
+              Tras lograrlo, comenzó a realizar <strong>misiones por el mundo</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Conoce a Sephiroth</h3>
+            <p>
+              En ese camino conoció a <strong>Sephiroth</strong>, el soldado legendario de <strong>Shinra</strong> a quien admiraba.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide18.jpg" alt="El sueño de Soldado y la leyenda de Sephiroth" />
+          </div>
+          <div class="quad-grid" data-img="slide18.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo alojado en una posada de Kalm reunido por Cloud para escuchar su historia sobre Sephiroth y la crisis del planeta"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud contando su sueño infantil de entrar en Soldado, la unidad militar de Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud realizando misiones por el mundo tras conseguir entrar en Soldado"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud conociendo a Sephiroth, el soldado legendario de Shinra al que admiraba"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 19: EL PASADO DE CLOUD 2 -->
+    <section class="slide" data-slide="19">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 2</span>
+          <h1 class="slide-title">Misión en Nibelheim y avería del reactor</h1>
+          <p class="slide-lead">
+            Cloud relata el encargo junto a Sephiroth hacia su pueblo natal ante la aparición de monstruos del reactor.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Encargo en Nibelheim</h3>
+            <p>
+              <strong>Cloud</strong> cuenta al grupo que a <strong>Sephiroth</strong> y a él les encomendaron una misión en <strong>Nibelheim</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Nervios ante su pueblo natal</h3>
+            <p>
+              <strong>Cloud</strong> estaba nervioso porque <strong>Nibelheim</strong> era su <strong>pueblo natal</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Avería del reactor</h3>
+            <p>
+              Al parecer, el <strong>reactor de Nibelheim</strong> se había <strong>averiado</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Generación de monstruos</h3>
+            <p>
+              A raíz de esa avería, el reactor había empezado a <strong>generar monstruos</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide19.jpg" alt="Misión en Nibelheim y avería del reactor" />
+          </div>
+          <div class="quad-grid" data-img="slide19.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud contando al grupo que a Sephiroth y a él les encomendaron una misión en Nibelheim"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud nervioso porque Nibelheim era su pueblo natal"></div>
+            <div class="quad-tile bl" role="img" aria-label="El reactor de Nibelheim averiado"></div>
+            <div class="quad-tile br" role="img" aria-label="El reactor de Nibelheim generando monstruos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 20: EL PASADO DE CLOUD 3 -->
+    <section class="slide" data-slide="20">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 3</span>
+          <h1 class="slide-title">Llegada a Nibelheim y el nombre de Jenova</h1>
+          <p class="slide-lead">
+            Una conversación trivial con Sephiroth revela que su madre se llamaba Jenova, lo que asombra al grupo.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada a Nibelheim</h3>
+            <p>
+              <strong>Cloud</strong> cuenta cómo <strong>Sephiroth</strong> y él llegaron a <strong>Nibelheim</strong> para cumplir la misión encomendada.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Charla sobre su origen</h3>
+            <p>
+              En una conversación trivial, <strong>Cloud</strong> pregunta a <strong>Sephiroth</strong> por su pasado, su padre y su madre.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La madre de Sephiroth: Jenova</h3>
+            <p>
+              <strong>Sephiroth</strong> le cuenta que su madre murió al dar a luz y que lo único que sabe de ella es que se llamaba <strong>Jenova</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. La conexión con el edificio Shinra</h3>
+            <p>
+              Al grupo le llama mucho la atención saber que el nombre de la madre de <strong>Sefirot</strong> era <strong>Jenova</strong>, coincidiendo con el de la criatura vista en el <strong>edificio Shinra</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide20.jpg" alt="Llegada a Nibelheim y el nombre de Jenova" />
+          </div>
+          <div class="quad-grid" data-img="slide20.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud contando cómo Sephiroth y él llegaron a Nibelheim para cumplir la misión encomendada"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud en una conversación trivial preguntando a Sephiroth por su pasado, su padre y su madre"></div>
+            <div class="quad-tile bl" role="img" aria-label="Sephiroth contando que su madre murió al dar a luz y que solo sabe que se llamaba Jenova"></div>
+            <div class="quad-tile br" role="img" aria-label="El grupo sorprendido al escuchar que el nombre de la madre de Sefirot era Jenova, igual que la criatura del edificio Shinra"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 21: EL PASADO DE CLOUD 4 -->
+    <section class="slide" data-slide="21">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 4</span>
+          <h1 class="slide-title">Partida al Monte Nibel, Tifa como guía y foto del recuerdo</h1>
+          <p class="slide-lead">
+            A la mañana siguiente inicia la expedición guiada por Tifa ante la inquietud de su padre, inmortalizada con una foto antes de partir.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Partida a la mañana siguiente</h3>
+            <p>
+              A la mañana siguiente, <strong>Cloud</strong>, <strong>Sephiroth</strong> y otros dos <strong>Soldados de Shinra</strong> inician la misión hacia el reactor del <strong>Monte Nibel</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Tifa como guía y preocupación de su padre</h3>
+            <p>
+              <strong>Tifa</strong> ejerce de guía por el escarpado <strong>Monte Nibel</strong>, lo que despierta la preocupación de su <strong>padre</strong> por lo exigente del trayecto.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Seguridad de Tifa</h3>
+            <p>
+              <strong>Tifa</strong> se muestra segura de sí misma y tranquiliza a su padre asegurándole que puede guiarlos <strong>perfectamente</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Foto de recuerdo antes de partir</h3>
+            <p>
+              Justo antes de irse, un fotógrafo les toma una <strong>foto de recuerdo</strong> en la que posan <strong>Cloud</strong>, <strong>Sephiroth</strong> y <strong>Tifa</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide21.jpg" alt="Partida al Monte Nibel, Tifa como guía y foto del recuerdo" />
+          </div>
+          <div class="quad-grid" data-img="slide21.jpg">
+            <div class="quad-tile tl" role="img" aria-label="A la mañana siguiente, Cloud, Sephiroth y otros dos Soldados de Shinra inician la misión hacia el Monte Nibel"></div>
+            <div class="quad-tile tr" role="img" aria-label="Tifa como guía hacia el Monte Nibel ante la preocupación de su padre por lo escarpado del trayecto"></div>
+            <div class="quad-tile bl" role="img" aria-label="Tifa segura de sí misma tranquilizando a su padre diciendo que puede hacerlo perfectamente"></div>
+            <div class="quad-tile br" role="img" aria-label="Un fotógrafo les hace una foto de recuerdo antes de partir con Cloud, Sephiroth y Tifa posando"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 22: EL PASADO DE CLOUD 5 -->
+    <section class="slide" data-slide="22">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 5</span>
+          <h1 class="slide-title">Llegada al reactor, cápsulas de monstruos y la puerta de Génova</h1>
+          <p class="slide-lead">
+            Tras cruzar el Monte Nibel, Cloud y Sephiroth entran solos al reactor y hallan cápsulas con monstruos y una puerta marcada como Génova.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada al reactor tras el Monte Nibel</h3>
+            <p>
+              Tras una larga expedición por el <strong>Monte Nibel</strong>, <strong>Cloud</strong>, <strong>Sephiroth</strong>, <strong>Tifa</strong> y los dos <strong>Soldados de Shinra</strong> llegan al reactor; solo entran <strong>Cloud</strong> y <strong>Sephiroth</strong> por si encierra un <strong>secreto clasificado de Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Cápsulas creando monstruos</h3>
+            <p>
+              Al entrar, llegan a la zona principal del reactor, llena de <strong>cápsulas</strong> en las que se ve que <strong>Shinra</strong> está <strong>creando monstruos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Escaleras y sala cerrada a cal y canto</h3>
+            <p>
+              En esa misma habitación hay unas <strong>escaleras</strong> que suben hasta otra habitación <strong>cerrada a cal y canto</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. El nombre Génova sobre la puerta</h3>
+            <p>
+              Encima de la puerta de esa habitación reza el nombre <strong>Génova</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide22.jpg" alt="Llegada al reactor, cápsulas de monstruos y la puerta de Génova" />
+          </div>
+          <div class="quad-grid" data-img="slide22.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Tras una larga expedición por el monte Nibel, Cloud, Sephiroth, Tifa y los dos soldados de Shinra llegan al reactor y solamente entran Cloud y Sephiroth por si es un secreto clasificado de Shinra"></div>
+            <div class="quad-tile tr" role="img" aria-label="Zona principal del reactor llena de cápsulas en las que se ve que Shinra está creando monstruos"></div>
+            <div class="quad-tile bl" role="img" aria-label="Escaleras en esa misma habitación que suben hasta otra habitación cerrada a cal y canto"></div>
+            <div class="quad-tile br" role="img" aria-label="Encima de la puerta de la habitación reza el nombre Génova"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 23: EL PASADO DE CLOUD 6 -->
+    <section class="slide" data-slide="23">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 6</span>
+          <h1 class="slide-title">Reacción en el reactor y encierro en la Mansión Shinra</h1>
+          <p class="slide-lead">
+            Impactado por el nombre de su madre en la puerta del reactor, Sephiroth se vuelve violento y se encierra en la biblioteca de la Mansión Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Impacto y actitud violenta al salir</h3>
+            <p>
+              La visita de <strong>Cloud</strong> y <strong>Sephiroth</strong> al reactor termina con <strong>Sephiroth</strong> preocupado y actuando de forma algo <strong>violenta</strong> antes de salir, al ver en la puerta el nombre que recuerda como el de su madre.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Regreso y encierro en la biblioteca</h3>
+            <p>
+              Al volver a <strong>Nibelheim</strong>, <strong>Sephiroth</strong> se encierra en la biblioteca de la <strong>Mansión Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Cuna de las investigaciones de Shinra</h3>
+            <p>
+              La <strong>Mansión Shinra</strong> es un edificio en <strong>Nibelheim</strong> y fue el lugar donde la propia compañía comenzó a hacer sus investigaciones hace muchos años. De hecho, el <strong>reactor de Nibelheim</strong> fue el primero que se construyó oficialmente.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Descubrimiento de oscuros secretos</h3>
+            <p>
+              En la biblioteca <strong>Sefirot</strong> empieza a descubrir oscuros secretos, concretamente acerca de un proyecto secreto de Shinra llamado <strong>Proyecto Génova</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide23.jpg" alt="Reacción en el reactor y encierro en la Mansión Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide23.jpg">
+            <div class="quad-tile tl" role="img" aria-label="La visita de Cloud y Sephiroth al reactor termina con Sephiroth preocupado y actuando de manera algo violenta antes de salir al ver en la puerta el nombre de su madre"></div>
+            <div class="quad-tile tr" role="img" aria-label="Al volver a Nibelheim, Sephiroth se encierra en la biblioteca de la Mansión Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="La Mansión Shinra donde Shinra empezó a hacer sus investigaciones hace muchos años"></div>
+            <div class="quad-tile br" role="img" aria-label="Sephiroth en la biblioteca empezando a descubrir oscuros secretos sobre el Proyecto Génova"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 24: EL PASADO DE CLOUD 7 -->
+    <section class="slide" data-slide="24">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 7</span>
+          <h1 class="slide-title">El Proyecto Génova, el Profesor Gast y el origen de SOLDADO</h1>
+          <p class="slide-lead">
+            En la biblioteca de la Mansión Shinra, Sephiroth descubre cómo Shinra investigó a un ser hallado por Gast para crear a SOLDADO.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. El Proyecto Génova</h3>
+            <p>
+              En la biblioteca de la <strong>Mansión Shinra</strong> en <strong>Nibelheim</strong>, <strong>Sephiroth</strong> descubre que la compañía lleva años desarrollando el llamado <strong>Proyecto Génova</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. El Profesor Gast y el cráter del norte</h3>
+            <p>
+              El proyecto lo inició el <strong>Profesor Gast</strong>, quien halló restos geológicos de más de un millón de años en un <strong>cráter al norte de la Tierra</strong> e identificó congelado allí a un ser como un <strong>Anciano</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Extracción de células</h3>
+            <p>
+              <strong>Shinra</strong>, muy interesada en los <strong>Ancianos</strong>, comenzó a intentar extraer <strong>células</strong> de aquel ser encontrado.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Inyección a miembros de SOLDADO</h3>
+            <p>
+              Empezaron a inyectar esas células a miembros de <strong>SOLDADO</strong> con el objetivo de crear individuos dotados de los <strong>poderes de los Ancianos</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide24.jpg" alt="El Proyecto Génova, el Profesor Gast y el origen de SOLDADO" />
+          </div>
+          <div class="quad-grid" data-img="slide24.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Sephiroth en la biblioteca de la Mansión Shinra en Nibelheim descubriendo que Shinra lleva años realizando el Proyecto Génova"></div>
+            <div class="quad-tile tr" role="img" aria-label="El Profesor Gast iniciando el Proyecto Génova tras hallar restos de más de un millón de años en un cráter al norte de la Tierra e identificar un ser congelado como un Anciano"></div>
+            <div class="quad-tile bl" role="img" aria-label="Shinra interesada en los Ancianos intentando extraer células del ser encontrado"></div>
+            <div class="quad-tile br" role="img" aria-label="Inyección de las células a miembros de SOLDADO para crear individuos con los poderes de los Ancianos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 25: EL PASADO DE CLOUD 8 -->
+    <section class="slide" data-slide="25">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 8</span>
+          <h1 class="slide-title">Los experimentos de Hojo y la locura de Sephiroth</h1>
+          <p class="slide-lead">
+            Tras descubrir que es producto de inyectar células Génova en un feto humano, Sephiroth pierde la cordura ante Cloud.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Relevo de Hojo en el Proyecto Génova</h3>
+            <p>
+              <strong>Sephiroth</strong> descubre que el <strong>Proyecto Génova</strong> fue abandonado en algún momento por el <strong>profesor Gast</strong> y pasó a ser dirigido por el <strong>profesor Hojo</strong>, llevando los experimentos a otro nivel.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Células Génova en un feto humano</h3>
+            <p>
+              <strong>Sephiroth</strong> comprende que él es producto de la inyección de las <strong>células Génova</strong> directamente en un <strong>feto humano</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Llegada de Cloud a la biblioteca</h3>
+            <p>
+              Cuando <strong>Cloud</strong> llega a la biblioteca de la <strong>mansión Shinra</strong> en <strong>Nibelheim</strong>, <strong>Sephiroth</strong> ha perdido por completo la cordura.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Heredero de los Ancianos y del planeta</h3>
+            <p>
+              <strong>Sephiroth</strong> afirma que él es el <strong>heredero de los Ancianos</strong> y el <strong>heredero de este planeta</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide25.jpg" alt="Los experimentos de Hojo y la locura de Sephiroth" />
+          </div>
+          <div class="quad-grid" data-img="slide25.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Sephiroth descubriendo que el Proyecto Génova fue abandonado por el profesor Gast y pasó a ser dirigido por el profesor Hojo llevándolo a otro nivel"></div>
+            <div class="quad-tile tr" role="img" aria-label="Sephiroth dándose cuenta de que es producto de inyectar células Génova directamente en un feto humano"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud llegando a la biblioteca de la mansión Shinra en Nibelheim y viendo a Sephiroth habiendo perdido totalmente la cordura"></div>
+            <div class="quad-tile br" role="img" aria-label="Sephiroth afirmando que él es el heredero de los Ancianos y el heredero de este planeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 26: EL PASADO DE CLOUD 9 -->
+    <section class="slide" data-slide="26">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 9</span>
+          <h1 class="slide-title">Nibelheim en llamas, matanza en la plaza y rumbo al reactor</h1>
+          <p class="slide-lead">
+            Sephiroth aparta a Cloud para ir a ver a su madre, desata el fuego y la muerte en Nibelheim y avanza hacia el reactor.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Apartado del camino</h3>
+            <p>
+              <strong>Cloud</strong> intenta hacer entrar en razón a <strong>Sephiroth</strong>, pero él no le escucha, le aparta y dice: <em>«Fuera de mi camino, voy a ver a mi madre»</em>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Nibelheim en llamas</h3>
+            <p>
+              <strong>Sephiroth</strong> sale de la mansión, <strong>Cloud</strong> va tras él y, al salir, ve que el pueblo ha estallado en <strong>llamas</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Asesinatos en la plaza central</h3>
+            <p>
+              Al acercarse a la <strong>plaza central</strong> del pueblo, ve que <strong>Sephiroth</strong> ha asesinado a varios de sus habitantes.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Mirada, risa y marcha al reactor</h3>
+            <p>
+              <strong>Sephiroth</strong> mira a <strong>Cloud</strong>, se ríe y avanza hacia el <strong>reactor</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide26.jpg" alt="Nibelheim en llamas, matanza en la plaza y rumbo al reactor" />
+          </div>
+          <div class="quad-grid" data-img="slide26.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud intentando hacer entrar en razón a Sephiroth y este apartándolo diciendo fuera de mi camino, voy a ver a mi madre"></div>
+            <div class="quad-tile tr" role="img" aria-label="Sephiroth saliendo de la mansión, Cloud yendo tras él y viendo el pueblo en llamas al salir"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud acercándose a la plaza central y viendo que Sephiroth ha asesinado a varios habitantes"></div>
+            <div class="quad-tile br" role="img" aria-label="Sephiroth mirando a Cloud, riéndose y yendo hacia el reactor"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 27: EL PASADO DE CLOUD 10 -->
+    <section class="slide" data-slide="27">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 10</span>
+          <h1 class="slide-title">Tragedia en el reactor y furia de Tifa ante Sephiroth</h1>
+          <p class="slide-lead">
+            Cloud persigue a Sephiroth hasta el reactor y halla a Tifa junto al cadáver de su padre, empuñando la katana ensangrentada para ir tras él.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Persecución al reactor en el Monte Nibelheim</h3>
+            <p>
+              <strong>Cloud</strong> sale corriendo tras <strong>Sephiroth</strong> hacia el reactor en el <strong>Monte Nibelheim</strong> y, al entrar, se topa con una escena desoladora.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Tifa junto a su padre asesinado</h3>
+            <p>
+              <strong>Tifa</strong> está de rodillas ante su <strong>padre</strong>, asesinado por <strong>Sephiroth</strong>, con la katana de este ensangrentada a su lado.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Brama de furia y agarra la espada</h3>
+            <p>
+              <strong>Tifa</strong> brama contra <strong>Sephiroth</strong>, <strong>Shinra</strong> y todo lo que le ha hecho daño, agarra la espada de <strong>Sephiroth</strong> y va tras él.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. La sala de las cápsulas</h3>
+            <p>
+              Llegan a la habitación donde estaban todas las <strong>cápsulas con los seres</strong>; allí está <strong>Sephiroth</strong> y <strong>Tifa</strong> va a por él.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide27.jpg" alt="Tragedia en el reactor y furia de Tifa ante Sephiroth" />
+          </div>
+          <div class="quad-grid" data-img="slide27.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud saliendo corriendo tras Sephiroth hacia el reactor en el Monte Nibelheim y encontrando al entrar una escena desoladora"></div>
+            <div class="quad-tile tr" role="img" aria-label="Tifa de rodillas ante su padre asesinado por Sephiroth con la katana ensangrentada al lado"></div>
+            <div class="quad-tile bl" role="img" aria-label="Tifa bramando contra Sephiroth, Shinra y todo lo que le ha hecho daño, agarrando la espada de Sephiroth y yendo tras él"></div>
+            <div class="quad-tile br" role="img" aria-label="En la habitación de las cápsulas con los seres está Sephiroth y Tifa va a por él"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 28: EL PASADO DE CLOUD 11 -->
+    <section class="slide" data-slide="28">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 11</span>
+          <h1 class="slide-title">Tifa malherida y entrada a la sala de Génova</h1>
+          <p class="slide-lead">
+            Sephiroth hiere de gravedad a Tifa con su propia katana antes de pasar a la sala de Génova, mientras Cloud pone a Tifa a salvo y va tras él.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Corte y herida grave a Tifa</h3>
+            <p>
+              <strong>Tifa</strong> intenta atacar a <strong>Sephiroth</strong>, pero él le arrebata su propia katana y le asesta un corte que la deja <strong>malherida</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Entrada a la habitación de Génova</h3>
+            <p>
+              <strong>Sephiroth</strong> entra en la habitación donde se encuentra <strong>Génova</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Auxilio junto a las cápsulas</h3>
+            <p>
+              <strong>Cloud</strong> acude a ayudar a <strong>Tifa</strong> y la deja recostada en una esquina al lado de las <strong>cápsulas</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Tras los pasos de Sephiroth</h3>
+            <p>
+              <strong>Cloud</strong> entra en la habitación tras <strong>Sephiroth</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide28.jpg" alt="Tifa malherida y entrada a la sala de Génova" />
+          </div>
+          <div class="quad-grid" data-img="slide28.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Tifa intentando atacar a Sephiroth y este arrebatándole su propia katana para darle un corte que la deja malherida"></div>
+            <div class="quad-tile tr" role="img" aria-label="Sephiroth entrando a la habitación donde está Génova"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud ayudando a Tifa y dejándola recostada en una esquina al lado de las cápsulas"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud entrando en la habitación tras Sephiroth"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 29: EL PASADO DE CLOUD 12 -->
+    <section class="slide" data-slide="29">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">El pasado de Cloud 12</span>
+          <h1 class="slide-title">Ataque ante Génova y regreso al presente en Kalm</h1>
+          <p class="slide-lead">
+            Cloud se lanza contra Sefirot junto al tanque de Génova y vuelve al presente en Kalm dejando al grupo perplejo por sus lagunas y el misterio en Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Sefirot junto al tanque de Génova</h3>
+            <p>
+              <strong>Cloud</strong> entra en la sala de <strong>Génova</strong> tras él, ve a <strong>Sefirot</strong> junto al tanque de la espantosa criatura, brama contra él y se lanza al ataque.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Fin de los recuerdos en Kalm</h3>
+            <p>
+              La escena vuelve al grupo en la posada de <strong>Kalm</strong> en el presente, y <strong>Cloud</strong> afirma que sus recuerdos terminan ahí y que no sabe nada más.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Sorpresa del grupo y la noticia de su muerte</h3>
+            <p>
+              El grupo se queda sorprendido; <strong>Cloud</strong> cree que no podía haber vencido a <strong>Sephiroth</strong>, pero las noticias dijeron que había muerto.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. El enigma de la reaparición en Shinra</h3>
+            <p>
+              Lo que <strong>Cloud</strong> no entiende es cómo ahora ha podido reaparecer la espada en el <strong>edificio Shinra</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide29.jpg" alt="Ataque ante Génova y regreso al presente en Kalm" />
+          </div>
+          <div class="quad-grid" data-img="slide29.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud entrando en la sala de Génova tras él, viendo a Sefirot al lado del tanque de Génova la espantosa criatura, bramando contra él y lanzándose al ataque"></div>
+            <div class="quad-tile tr" role="img" aria-label="La escena volviendo al grupo en la posada de Kalm al presente y Cloud afirmando que sus recuerdos terminan ahí y que no sabe nada más"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo quedándose sorprendido y Cloud creyendo que no podía haber vencido a Sephiroth pero las noticias dijeron que había muerto"></div>
+            <div class="quad-tile br" role="img" aria-label="Cloud sin entender cómo ahora ha podido reaparecer en el edificio Shinra"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 30: MIENTRAS TANTO EN SHINRA -->
+    <section class="slide" data-slide="30">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">30 · Mientras tanto en Shinra</span>
+          <h1 class="slide-title">Mientras tanto en Shinra</h1>
+          <p class="slide-lead">
+            Rufus asume el mando de la compañía junto a su cúpula directiva e impone una nueva era basada en el miedo y la presión sobre Wutai.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Rufus y el equipo ejecutivo</h3>
+            <p>
+              <strong>Rufus</strong> reúne a su equipo ejecutivo: el <strong>profesor Hojo</strong>, responsable de los terribles experimentos; <strong>Heidegger</strong>, jefe del ejército de Shinra; <strong>Scarlet</strong>, del departamento armamentístico; y <strong>Reeve Tuesti</strong>, del departamento urbanístico.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Gobierno del miedo y objetivo Wutai</h3>
+            <p>
+              <strong>Rufus</strong> expone su nueva política: asegura que su padre dominaba a la gente con el <strong>dinero</strong>, pero él lo hará con el <strong>miedo</strong>, y añade que pretende dar una lección a <strong>Wutai</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La guerra entre Wutai y Shinra</h3>
+            <p>
+              <strong>Wutai</strong> y <strong>Shinra</strong> libraron una guerra años atrás en la que <strong>Shinra</strong> salió victoriosa; de hecho, la primera célula de <strong>Avalancha</strong> nació precisamente en <strong>Wutai</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. La preocupación de Reeve Tuesti</h3>
+            <p>
+              <strong>Reeve Tuesti</strong> observa con profunda preocupación este nuevo rumbo, ya que no comparte las ideas crueles ni los métodos de sus compañeros de gobierno.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide30.jpg" alt="Mientras tanto en Shinra" />
+          </div>
+          <div class="quad-grid" data-img="slide30.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Presentación de Rufus y su equipo ejecutivo: Hojo, Heidegger, Scarlet y Reeve Tuesti"></div>
+            <div class="quad-tile tr" role="img" aria-label="Rufus exponiendo su política de gobernar con el miedo y actuar contra Wutai"></div>
+            <div class="quad-tile bl" role="img" aria-label="Recuerdo de la guerra entre Wutai y Shinra que ganó Shinra y donde nació la primera célula de Avalancha"></div>
+            <div class="quad-tile br" role="img" aria-label="Reeve Tuesti preocupado por el nuevo gobierno al no compartir las ideas de sus compañeros"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 31: A SOLAS EN LA POSADA DE KALM -->
+    <section class="slide" data-slide="31">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">31 · A solas en Kalm</span>
+          <h1 class="slide-title">A solas en la posada de Kalm</h1>
+          <p class="slide-lead">
+            Cuando el resto del grupo se va a dormir, Cloud y Tifa permanecen en la zona común compartiendo lo que el pasado de Nibelheim supuso para ambos.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Conversación a solas e inquietud mutua</h3>
+            <p>
+              Una vez que el resto del equipo se ha ido a la cama, <strong>Cloud</strong> y <strong>Tifa</strong> se quedan solos en la zona común de la posada, mirando un tanto nerviosos porque la historia relatada afectaba a ambos, y <strong>Cloud</strong> le pregunta cómo volvió a <strong>Midgar</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Zangan, el traslado y los helicópteros de Shinra</h3>
+            <p>
+              <strong>Tifa</strong> explica que su maestro <strong>Zangan</strong> la llevó a <strong>Midgar</strong> para que curaran sus heridas aprovechando que <strong>Shinra</strong> acudió con helicópteros a <strong>Nibelheim</strong> tras la tragedia para inspeccionar el pueblo quemado, pidiendo a uno de ellos que la trasladara a un hospital.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El Séptimo Cielo en Midgar</h3>
+            <p>
+              Tras recuperarse, <strong>Tifa</strong> permaneció en <strong>Midgar</strong> y comenzó a trabajar en el bar <strong>El Séptimo Cielo</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Encuentro con Barret y unión a Avalancha</h3>
+            <p>
+              Con el tiempo conoció a <strong>Barret</strong> y se unió a <strong>Avalancha</strong>, movida también por su odio hacia <strong>Shinra</strong>, <strong>Sefirot</strong> y todo lo que representaban.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide31.jpg" alt="A solas en la posada de Kalm" />
+          </div>
+          <div class="quad-grid" data-img="slide31.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cloud y Tifa solos en la zona común de la posada de Kalm, algo nerviosos, hablando de cómo volvió a Midgar"></div>
+            <div class="quad-tile tr" role="img" aria-label="El maestro Zangan ayudando a Tifa en Midgar junto a helicópteros de Shinra tras revisar Nibelheim quemado"></div>
+            <div class="quad-tile bl" role="img" aria-label="Tifa trabajando en Midgar en el bar El Séptimo Cielo"></div>
+            <div class="quad-tile br" role="img" aria-label="Tifa conociendo a Barret y uniéndose a Avalancha contra Shinra y Sefirot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 32: LAS DUDAS Y EL SILENCIO DE TIFA -->
+    <section class="slide" data-slide="32">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">32 · Las dudas de Tifa</span>
+          <h1 class="slide-title">Las dudas y el silencio de Tifa</h1>
+          <p class="slide-lead">
+            Tras escuchar el relato de Cloud en Kalm, Tifa guarda silencio al notar graves contradicciones y temer por su estado mental.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Sorpresa por el silencio hasta ahora</h3>
+            <p>
+              <strong>Tifa</strong> se sorprende de que <strong>Cloud</strong> no le haya preguntado hasta este momento cómo logró llegar hasta <strong>Midgar</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La ausencia de Cloud en Nibelheim</h3>
+            <p>
+              Pero eso no es lo peor: aunque decide callar, hasta donde <strong>Tifa</strong> sabe, <strong>Cloud</strong> nunca estuvo en <strong>Nibelheim</strong> cuando ocurrió aquella tragedia.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Jaquecas y experimentos de Shinra</h3>
+            <p>
+              Sus constantes jaquecas la preocupan y, sabiendo los experimentos que <strong>Shinra</strong> realiza con los miembros de <strong>SOLDADO</strong> —e incluso habiendo oído noticias sobre su <strong>degradación celular</strong>—, está convencida de que todo aquello le está afectando.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Silencio por el grupo y por Cloud</h3>
+            <p>
+              Por todo ello, <strong>Tifa</strong> decide guardar silencio para proteger la estabilidad del grupo y por la profunda preocupación que siente por <strong>Cloud</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide32.jpg" alt="Las dudas y el silencio de Tifa" />
+          </div>
+          <div class="quad-grid" data-img="slide32.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Tifa sorprendida porque Cloud no le había preguntado hasta ahora cómo llegó a Midgar"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud con jaquecas mientras Tifa recuerda que él no estuvo en Nibelheim durante la crisis"></div>
+            <div class="quad-tile bl" role="img" aria-label="Experimentos de Shinra con miembros de SOLDADO y sospechas de degradación celular"></div>
+            <div class="quad-tile br" role="img" aria-label="Tifa guardando silencio por la estabilidad del grupo y su preocupación por Cloud"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 33: EL COMUNICADO DE RUFUS Y EL RUMBO TRAS SHINRA -->
+    <section class="slide" data-slide="33">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">33 · Comunicado de Rufus</span>
+          <h1 class="slide-title">El nuevo presidente de Shinra y el rastro de Sefirot</h1>
+          <p class="slide-lead">
+            A la mañana siguiente en Kalm, la aparición televisiva de Rufus como nuevo presidente de Shinra marca el siguiente paso del grupo.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Sorpresa ante el nuevo presidente</h3>
+            <p>
+              A la mañana siguiente, el grupo se levanta en la posada y ve por televisión el comunicado de <strong>Rufus</strong>, nuevo presidente de <strong>Shinra</strong>, sorprendiéndose al saber que es el hijo del anterior presidente.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Desfile en Junon y cruce del océano</h3>
+            <p>
+              <strong>Rufus</strong> anuncia que <strong>Shinra</strong> celebrará un desfile inaugural en <strong>Junon</strong> y cruzará el océano para que en ambos continentes y en <strong>Wutai</strong> sepan que su mandato es firme.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Leer entre líneas: Sefirot y la Tierra Prometida</h3>
+            <p>
+              El grupo lee entre líneas y comprende que <strong>Shinra</strong> también busca a <strong>Sefirot</strong> y seguramente la <strong>Tierra Prometida</strong>, tal y como dijo el padre de <strong>Rufus</strong> antes de morir.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Seguir a Shinra para hallar a Sefirot</h3>
+            <p>
+              Todos coinciden en que, si siguen los movimientos de <strong>Shinra</strong>, acabarán encontrando a <strong>Sefirot</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide33.jpg" alt="El nuevo presidente de Shinra y el rastro de Sefirot" />
+          </div>
+          <div class="quad-grid" data-img="slide33.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo levantándose en la posada y viendo en televisión a Rufus como nuevo presidente e hijo del anterior"></div>
+            <div class="quad-tile tr" role="img" aria-label="Rufus anunciando un desfile inaugural en Junon y el cruce del océano hacia ambos continentes y Wutai"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo leyendo entre líneas que Shinra busca a Sefirot y posiblemente la Tierra Prometida"></div>
+            <div class="quad-tile br" role="img" aria-label="El grupo coincidiendo en que seguir a Shinra los llevará a encontrar a Sefirot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 34: RUMBO A JUNON, YUFFIE Y EL BARCO DE SHINRA -->
+    <section class="slide" data-slide="34">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">34 · Rumbo a Junon</span>
+          <h1 class="slide-title">Travesía a Junon, Yuffie y travesía en barco</h1>
+          <p class="slide-lead">
+            El grupo cruza campo a través desde Kalm hacia Junon, se cruza con las túnicas negras y con Yuffie, y embarca rumbo al siguiente continente.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Camino a Junon desde Kalm</h3>
+            <p>
+              El grupo abandona <strong>Kalm</strong> y avanza campo a través hacia <strong>Junon</strong>, desde donde <strong>Shinra</strong> zarpará en barco hacia el siguiente continente.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Túnicas negras rumbo a Junon</h3>
+            <p>
+              Por el camino ven a los hombres de <strong>túnica negra</strong> avanzando también hacia <strong>Junon</strong> y empiezan a relacionarlos con <strong>Sefirot</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Encuentro con Yuffie</h3>
+            <p>
+              Al llegar a <strong>Junon</strong> conocen a <strong>Yuffie</strong>, una ninja de <strong>Wutai</strong> que vigila los alrededores como espía tras los comunicados de <strong>Rufus</strong> de culpar a <strong>Wutai</strong> por las acciones de <strong>Avalancha</strong>, movilizándose para investigar.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Infiltración y zarpe hacia el otro continente</h3>
+            <p>
+              Finalmente, el grupo entra en <strong>Junon</strong>, se infiltra en el barco de <strong>Shinra</strong> y zarpa hacia el siguiente continente.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide34.jpg" alt="Travesía a Junon, Yuffie y travesía en barco" />
+          </div>
+          <div class="quad-grid" data-img="slide34.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo dejando Kalm y avanzando campo a través hacia Junon"></div>
+            <div class="quad-tile tr" role="img" aria-label="Túnicas negras avanzando hacia Junon y vinculándose con Sefirot"></div>
+            <div class="quad-tile bl" role="img" aria-label="Yuffie, ninja de Wutai, vigilando como espía cerca de Junon tras los comunicados de Rufus"></div>
+            <div class="quad-tile br" role="img" aria-label="Llegada a Junon, infiltración en el barco de Shinra y zarpe hacia el siguiente continente"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 35: DISCURSO EN JUNON, CAÑÓN Y ZARPE A COSTA DEL SOL -->
+    <section class="slide" data-slide="35">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">35 · Discurso en Junon</span>
+          <h1 class="slide-title">El cañón de Junon, la rabia de Yuffie y el zarpe</h1>
+          <p class="slide-lead">
+            Ya a bordo del barco antes de zarpar, el grupo presencia el despliegue militar de Rufus en Junon y la reacción furiosa de Yuffie antes de partir hacia Costa del Sol.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Junon y el cañón gigante desde el barco</h3>
+            <p>
+              El equipo ya está subido al barco antes de zarpar hacia <strong>Costa del Sol</strong> y contempla <strong>Junon</strong> en todo su esplendor con el <strong>cañón gigante</strong> en lo alto, mientras todo el ejército de <strong>Shinra</strong> está reunido y <strong>Rufus</strong> pronuncia su discurso.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Discurso militar y disparo al océano</h3>
+            <p>
+              <strong>Rufus</strong> da un discurso militar señalando a <strong>Heidegger</strong> que ha vuelto a declarar la guerra y acusando a <strong>Avalancha</strong> de cómplice en un complot contra <strong>Shinra</strong>, disparando el cañón hacia el océano como gesto desafiante.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Yuffie rabiosa en el barco</h3>
+            <p>
+              En el barco, <strong>Yuffie</strong> aparece rabiosa junto al equipo al comprender que aquello supone una declaración de guerra contra su pueblo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Zarpe hacia Costa del Sol</h3>
+            <p>
+              El barco termina zarpando y se ve desde una toma alejada avanzando por el mar rumbo a <strong>Costa del Sol</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide35.jpg" alt="El cañón de Junon, la rabia de Yuffie y el zarpe" />
+          </div>
+          <div class="quad-grid" data-img="slide35.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo a bordo del barco mirando Junon con su cañón gigante, el ejército de Shinra reunido y Rufus dando un discurso"></div>
+            <div class="quad-tile tr" role="img" aria-label="Rufus dando un discurso militar junto a Heidegger, señalando a Avalancha y disparando el cañón al océano como desafío"></div>
+            <div class="quad-tile bl" role="img" aria-label="Yuffie en el barco rabiosa junto al grupo al saber que es una declaración de guerra contra su pueblo"></div>
+            <div class="quad-tile br" role="img" aria-label="Plano alejado del barco zarpando por el mar hacia Costa del Sol"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 36: COSTA DEL SOL, INQUIETUD DE BARRET Y RUMBO A COREL -->
+    <section class="slide" data-slide="36">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">36 · Costa del Sol</span>
+          <h1 class="slide-title">Costa del Sol, la inquietud de Barret y rumbo a Corel</h1>
+          <p class="slide-lead">
+            Al desembarcar en Costa del Sol, el grupo observa a las capas negras, decide avanzar hacia Corel y percibe la preocupación oculta de Barret.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada a Costa del Sol y capas negras</h3>
+            <p>
+              El grupo llega a <strong>Costa del Sol</strong> y, al bajar del barco, advierte que varios individuos con <strong>capas negras</strong> habían viajado también a bordo y desembarcan allí, reforzando la sospecha de que están ligados a <strong>Sefirot</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Terraza en Costa del Sol y rumbo a Corel</h3>
+            <p>
+              El grupo se reúne en una terraza de <strong>Costa del Sol</strong> para tomar algo y decidir su próximo destino, concluyendo que lo más lógico es ir hacia <strong>Corel</strong> —hacia donde van las capas negras y más allá del cual está el pueblo natal de <strong>Red XIII</strong>—, mientras <strong>Barret</strong> muestra un rostro preocupado.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El recuerdo de Barret en el precipicio</h3>
+            <p>
+              El enfoque se centra en <strong>Barret</strong>, sumido en sus pensamientos mientras recuerda a <strong>Scarlett</strong> y cómo sujetaba a su mejor amigo <strong>Dyne</strong> en un precipicio con el pueblo quemándose al fondo.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Partida hacia Corel tras las túnicas negras</h3>
+            <p>
+              El grupo sale de <strong>Costa del Sol</strong> encaminándose hacia <strong>Corel</strong>, comprobando que las <strong>túnicas negras</strong> avanzan en esa misma dirección.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide36.jpg" alt="Costa del Sol, la inquietud de Barret y rumbo a Corel" />
+          </div>
+          <div class="quad-grid" data-img="slide36.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo bajando del barco en Costa del Sol y viendo desembarcar a individuos con capas negras vinculados a Sefirot"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo en una terraza de Costa del Sol decidiendo ir hacia Corel con Barret preocupado"></div>
+            <div class="quad-tile bl" role="img" aria-label="Primer plano de Barret recordando a Scarlett, a Dyne en el precipicio y el pueblo en llamas"></div>
+            <div class="quad-tile br" role="img" aria-label="El grupo saliendo de Costa del Sol rumbo a Corel mientras las túnicas negras van en esa dirección"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 37: COREL, GOLD SAUCER Y LA MASACRE -->
+    <section class="slide" data-slide="37">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">37 · Corel y Gold Saucer</span>
+          <h1 class="slide-title">Corel, Gold Saucer y la masacre</h1>
+          <p class="slide-lead">
+            En Corel sale a la luz el trágico pasado de Barret antes de subir a Gold Saucer, donde un extraño muñeco de la fortuna anuncia una pérdida y ocurre una matanza.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Rechazo en Corel hacia Barret</h3>
+            <p>
+              El grupo llega a <strong>Corel</strong> y sus habitantes reciben a <strong>Barret</strong> con abucheos y desprecio, llamándolo traidor y acusándolo de haber vendido al pueblo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Camino a Gold Saucer y la verdad sobre Corel</h3>
+            <p>
+              De camino a <strong>Gold Saucer</strong> en teleférico para seguir rumbo a <strong>Cañón Cosmo</strong> —el pueblo natal de <strong>Red XIII</strong>—, <strong>Barret</strong> confiesa que aceptó instalar un reactor de <strong>Shinra</strong> en <strong>Corel</strong>, pero explotó al usarlo como conejillo de indias; <strong>Shinra</strong> incendió el pueblo para encubrirlo y <strong>Barret</strong> perdió a su mejor amigo, que se oponía al reactor, antes de rebelarse contra <strong>Shinra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Cait Sith y la profecía en Gold Saucer</h3>
+            <p>
+              Ya en <strong>Gold Saucer</strong> conocen a <strong>Cait Sith</strong>, un sospechoso muñeco que lee la fortuna y les lanza una inquietante predicción: <em>«Conseguiréis vuestro objetivo, pero perderéis algo muy preciado en el camino»</em>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Matanza a tiros en Gold Saucer</h3>
+            <p>
+              Tras pasar la noche en <strong>Gold Saucer</strong>, a la mañana siguiente descubren que ha habido una matanza en una de las zonas del parque y que varias personas han aparecido fallecidas por disparos.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide37.jpg" alt="Corel, Gold Saucer y la masacre" />
+          </div>
+          <div class="quad-grid" data-img="slide37.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo llegando a Corel mientras los habitantes abuchean y llaman traidor a Barret"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo junto a Barret apenado antes de subir en teleférico hacia Gold Saucer"></div>
+            <div class="quad-tile bl" role="img" aria-label="Encuentro con Cait Sith en Gold Saucer leyendo la fortuna al grupo"></div>
+            <div class="quad-tile br" role="img" aria-label="Escena de la matanza a tiros descubierta a la mañana siguiente en Gold Saucer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 38: DIO, CAIT SITH Y EL DUELO CONTRA DYNE EN COREL -->
+    <section class="slide" data-slide="38">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">38 · Prisión de Corel</span>
+          <h1 class="slide-title">Dio, la unión de Cait Sith y el duelo contra Dyne</h1>
+          <p class="slide-lead">
+            Tras la matanza en Gold Saucer, Dio pone bajo sospecha a Barret, Cait Sith se suma al grupo y Barret ajusta cuentas con Dyne en la prisión de Corel.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Sospecha de Dio por el arma de fuego</h3>
+            <p>
+              <strong>Dio</strong>, el dueño del parque, pide al grupo que investigue los asesinatos cometidos con un arma de fuego, ya que sabe que <strong>Barret</strong> lleva un arma de fuego y lo considera sospechoso.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Cait Sith se une al grupo</h3>
+            <p>
+              <strong>Cait Sith</strong> decide unirse al grupo explicando que conoce bien el parque y la <strong>prisión de Corel</strong> bajo él, y revelando que en realidad es un robot con contacto directo con <strong>Shinra</strong> que puede ayudarles; el grupo, aunque reticente, acepta que se sume.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La verdad sobre Dyne en la prisión de Corel</h3>
+            <p>
+              Ya en la <strong>prisión de Corel</strong>, <strong>Barret</strong> explica al grupo que el autor de los asesinatos es <strong>Dyne</strong> —el compañero al que intentó salvar cuando <strong>Shinra</strong> destruyó <strong>Corel</strong>—, y que por los disparos de los soldados de <strong>Shinra</strong> ambos perdieron un brazo y se injertaron un arma pistola en cada uno.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Victoria de Barret frente a Dyne</h3>
+            <p>
+              <strong>Barret</strong> se enfrenta a <strong>Dyne</strong> y consigue vencerlo en combate, cerrando así el enfrentamiento.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide38.jpg" alt="Dio, la unión de Cait Sith y el duelo contra Dyne" />
+          </div>
+          <div class="quad-grid" data-img="slide38.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Dio pidiendo al grupo investigar los asesinatos con arma de fuego ante la sospecha sobre Barret"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cait Sith uniéndose al grupo tras explicar que conoce la prisión de Corel y tiene contacto con Shinra"></div>
+            <div class="quad-tile bl" role="img" aria-label="Barret en la prisión de Corel explicando la historia de Dyne y las armas injertadas tras los disparos de Shinra"></div>
+            <div class="quad-tile br" role="img" aria-label="Barret enfrentándose a Dyne y ganándole"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 39: MARLENE, EL ADIÓS DE DYNE Y EL BUGGY DE DIO -->
+    <section class="slide" data-slide="39">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">39 · El legado de Dyne</span>
+          <h1 class="slide-title">Marlene, el adiós de Dyne y el buggy de Dio</h1>
+          <p class="slide-lead">
+            Tras el combate, Barret revela a Dyne que Marlene es su hija biológica antes de un desenlace desgarrador, y el grupo obtiene el buggy de Dio para continuar su camino.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Marlene es hija biológica de Dyne</h3>
+            <p>
+              <strong>Dyne</strong> queda malherido y <strong>Barret</strong> le confiesa que <strong>Marlene</strong> es en realidad su <strong>hija biológica</strong>, contándole que tras la tragedia de <strong>Corel</strong> él se hizo cargo de ella y se la llevó a <strong>Midgar</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. El salto al precipicio y el dolor de Barret</h3>
+            <p>
+              <strong>Dyne</strong> decide quitarse la vida porque no soporta que su hija le vea convertido en un loco asesino, lanzándose al vacío desde un precipicio con los brazos abiertos mientras <strong>Barret</strong> grita desconsolado en primer plano.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Las llaves del buggy de Dio</h3>
+            <p>
+              El grupo habla con <strong>Dio</strong> para informarle de que el misterio ya está resuelto y este les entrega las llaves de un <strong>coche buggy</strong> para que continúen su viaje.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Travesía en el buggy hacia su destino</h3>
+            <p>
+              El grupo se sube al <strong>coche buggy</strong> y avanza por la ruta para proseguir su camino.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide39.jpg" alt="Marlene, el adiós de Dyne y el buggy de Dio" />
+          </div>
+          <div class="quad-grid" data-img="slide39.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Dyne malherido escuchando a Barret contarle que Marlene es su hija biológica y que él se la llevó a Midgar"></div>
+            <div class="quad-tile tr" role="img" aria-label="Dyne lanzándose por un precipicio con los brazos abiertos mientras Barret grita triste en primer plano"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo hablando con Dio tras resolver el misterio y recibiendo las llaves de un coche buggy"></div>
+            <div class="quad-tile br" role="img" aria-label="Todo el grupo viajando dentro del coche buggy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 40: GONGAGA, ZACK Y LA CONFESIÓN DE TIFA A AERIS -->
+    <section class="slide" data-slide="40">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">40 · Parada en Gongaga</span>
+          <h1 class="slide-title">Gongaga, el recuerdo de Zack y la confesión a Aeris</h1>
+          <p class="slide-lead">
+            En una pausa en la selvática Gongaga, los padres de Zack preguntan por él al ver a Cloud, Aeris confiesa su pasado y Tifa comparte en secreto sus dudas con Aeris.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Descanso en las chozas de Gongaga</h3>
+            <p>
+              El grupo hace una parada en <strong>Gongaga</strong> para descansar, una zona selvática con varias casas de tipo choza en el centro.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La pareja pregunta por su hijo Zack</h3>
+            <p>
+              Un matrimonio se acerca a hablar con el grupo y pregunta por su hijo <strong>Zack</strong> tras reconocer a <strong>Cloud</strong> como miembro de <strong>SOLDADO</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Confesión de Aeris sobre Zack</h3>
+            <p>
+              <strong>Aeris</strong> confiesa a <strong>Cloud</strong> que aquel era el exnovio de <strong>SOLDADO</strong> al que se refería en el parque porque le recordaba a él, explicando que no ha dicho nada a su familia para no preocuparlos y que desapareció sin dejar rastro.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Tifa confiesa sus dudas a Aeris en secreto</h3>
+            <p>
+              Con el grupo al fondo en <strong>Gongaga</strong>, <strong>Tifa</strong> habla discretamente en primer plano con <strong>Aeris</strong> y le confiesa lo que callaba: hasta donde ella sabe, <strong>Cloud</strong> nunca estuvo en <strong>Nibelheim</strong>, pero teme por su salud mental porque sabe que los experimentos realizados con <strong>SOLDADO</strong> provocan a menudo <strong>degradación celular</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide40.jpg" alt="Gongaga, el recuerdo de Zack y la confesión a Aeris" />
+          </div>
+          <div class="quad-grid" data-img="slide40.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo descansando en Gongaga, zona selvática con varias casas tipo choza en el centro"></div>
+            <div class="quad-tile tr" role="img" aria-label="Pareja de marido y mujer hablando con el grupo y preguntando por su hijo Zack al reconocer a Cloud como SOLDADO"></div>
+            <div class="quad-tile bl" role="img" aria-label="Aeris confesando a Cloud que Zack era su exnovio de SOLDADO que desapareció sin dejar rastro"></div>
+            <div class="quad-tile br" role="img" aria-label="Tifa y Aeris hablando en primer plano en Gongaga mientras el grupo está al fondo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 41: CAÑÓN COSMO, LA CORRIENTE VITAL Y EL LEGADO DE SETO -->
+    <section class="slide" data-slide="41">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">41 · Cañón Cosmo</span>
+          <h1 class="slide-title">Cañón Cosmo, la Corriente Vital y el legado de Seto</h1>
+          <p class="slide-lead">
+            En el hogar de Red XIII, cuna del estudio del planeta, Bugenhagen comparte la sabiduría de la Corriente Vital y Nanaki descubre la verdadera valentía de su padre Seto.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Llegada en buggy a Cañón Cosmo</h3>
+            <p>
+              El grupo llega en buggy a <strong>Cañón Cosmo</strong> —cuna de la investigación sobre el planeta—, donde los vecinos y <strong>Bugenhagen</strong> reciben a <strong>Nanaki</strong> (<strong>Red XIII</strong>), quien salta feliz del coche para reencontrarse con los suyos.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Bugenhagen y la Corriente Vital</h3>
+            <p>
+              En su planetario, <strong>Bugenhagen</strong> explica al equipo la <strong>Corriente Vital</strong>: cuando alguien muere regresa al planeta para volver a renacer, pero si <strong>Shinra</strong> extrae su energía mediante los reactores, el planeta acabará muriendo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Las pruebas de la tribu Gi</h3>
+            <p>
+              <strong>Bugenhagen</strong> conduce al grupo a la entrada de las pruebas de la <strong>tribu Gi</strong>, recordando que en <strong>Cañón Cosmo</strong> hubo una guerra contra los Gi que asaltaron el valle, que la familia de <strong>Red XIII</strong> los selló allí y que ahora él debe demostrar tener la misma fuerza de sus padres como protector del valle.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Victoria ante los Gi y la verdad de Seto</h3>
+            <p>
+              <strong>Red XIII</strong> vence a la <strong>tribu Gi</strong> con la estatua paralizada de <strong>Seto</strong> al fondo, descubriéndose que su padre no huyó durante la guerra, sino que resistió reteniendo a los Gi en la cueva secreta para sellarlos hasta que las lanzas lo dejaron petrificado.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide41.jpg" alt="Cañón Cosmo, la Corriente Vital y el legado de Seto" />
+          </div>
+          <div class="quad-grid" data-img="slide41.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo llegando en buggy a Cañón Cosmo recibido por los vecinos, Bugenhagen y un Nanaki feliz"></div>
+            <div class="quad-tile tr" role="img" aria-label="Bugenhagen explicando la Corriente Vital al grupo en su planetario"></div>
+            <div class="quad-tile bl" role="img" aria-label="Bugenhagen llevando al equipo a la entrada de las pruebas de la tribu Gi"></div>
+            <div class="quad-tile br" role="img" aria-label="Red XIII derrotando a la tribu Gi con la estatua paralizada de Seto al fondo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 42: EL RÍO DE CORRIENTE VITAL, LOS GI Y LA MATERIA NEGRA -->
+    <section class="slide" data-slide="42">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">42 · La Cueva de los Gi</span>
+          <h1 class="slide-title">La Corriente Vital, la tribu Gi y la Materia Negra</h1>
+          <p class="slide-lead">
+            Tras la victoria de Red XIII, el espíritu de los Gi conduce al grupo por un río de Corriente Vital hasta un santuario oculto y revela el origen de la Materia Negra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Travesía en barca por la Corriente Vital</h3>
+            <p>
+              Tras salir victorioso de la batalla, <strong>Red XIII</strong> y el grupo son guiados en barca por un espíritu de los <strong>Gi</strong> a través de un río de <strong>Corriente Vital</strong> hacia una zona secreta donde habitan los <strong>Gi</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La estatua gigante y la Materia Negra</h3>
+            <p>
+              Al bajar de la barca llegan a una zona tribal con una estatua gigante de los <strong>Gi</strong> que sostiene la <strong>Materia Negra</strong>; el espíritu <strong>Guineatak</strong> explica que los <strong>Cetra</strong> despojaron a su raza del ciclo vital de la <strong>Corriente Vital</strong> convirtiéndolos en fantasmas permanentes incapaces de morir, por lo que crearon la <strong>Materia Negra</strong> para invocar a <strong>Meteorito</strong>, destruir el planeta y liberarse de esa condena.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Petición sobre el Templo de los Ancianos</h3>
+            <p>
+              <strong>Guineatak</strong> pide al grupo que acuda a buscar la <strong>Materia Negra</strong> al <strong>Templo de los Ancianos</strong>, confiando en que si la última descendiente de los <strong>Ancianos</strong> les concede ese favor podrá abrirse camino a una reconciliación entre la tribu <strong>Gi</strong> y los <strong>Ancianos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Decisión cautelosa del grupo</h3>
+            <p>
+              Aunque el grupo se muestra reticente ante la petición, coincide en que es evidente que deben ir a investigar la <strong>Materia Negra</strong> al tratarse de un arma extremadamente poderosa y peligrosa para el planeta.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide42.jpg" alt="La Corriente Vital, la tribu Gi y la Materia Negra" />
+          </div>
+          <div class="quad-grid" data-img="slide42.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo y Red XIII guiados en barca por un espíritu Gi a lo largo de un río de Corriente Vital hacia una zona secreta"></div>
+            <div class="quad-tile tr" role="img" aria-label="Zona tribal con una estatua gigante de los Gi sosteniendo la Materia Negra mientras Guineatak explica su maldición"></div>
+            <div class="quad-tile bl" role="img" aria-label="Guineatak pidiendo ir al Templo de los Ancianos para buscar una posible reconciliación con los Ancianos"></div>
+            <div class="quad-tile br" role="img" aria-label="El grupo reticente pero decidido a investigar la Materia Negra por su enorme peligro para el planeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 43: PARTIDA DE CAÑÓN COSMO Y NIBELHEIM RECONSTRUIDA -->
+    <section class="slide" data-slide="43">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">43 · Regreso y Nibelheim</span>
+          <h1 class="slide-title">Partida de Cañón Cosmo y el enigma de Nibelheim</h1>
+          <p class="slide-lead">
+            Camino al Templo de los Ancianos, el grupo necesita la Piedra Angular de Gold Saucer y se topa con una Nibelheim reconstruida bajo la sombra de Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. El grupo deja Cañón Cosmo</h3>
+            <p>
+              El <strong>buggy</strong> se aleja de <strong>Cañón Cosmo</strong> planificando su destino hacia el <strong>Templo de los Ancianos</strong>, mientras <strong>Cait Sith</strong> advierte que necesitan la <strong>Piedra Angular</strong> para abrirlo y que la tiene <strong>Dio</strong> en <strong>Gold Saucer</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Nibelheim reconstruida</h3>
+            <p>
+              De camino de vuelta a <strong>Gold Saucer</strong>, el grupo hace una parada sorprendente en el pueblo de <strong>Nibelheim</strong>, al que observan desde el <strong>buggy</strong> atónitos y deciden detenerse.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Túnicas negras en Nibelheim</h3>
+            <p>
+              Al entrar en <strong>Nibelheim</strong>, ven que el pueblo está intacto, aunque no reconocen a nadie entre los ciudadanos y reparan en que hay varias personas de <strong>túnicas negras</strong> por la localidad.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Miembros de Shinra infiltrados</h3>
+            <p>
+              <strong>Cait Sith</strong> habla con la gente del ayuntamiento de este <strong>Nibelheim</strong> reconstruido y le confiesan que lo reconstruyó <strong>Shinra</strong> tras la tragedia para ocultarla a la opinión pública, convirtiéndose además, desde la aparición de las <strong>túnicas negras</strong>, en un lugar para observar su comportamiento desde una perspectiva científica.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide43.jpg" alt="Partida de Cañón Cosmo y el enigma de Nibelheim" />
+          </div>
+          <div class="quad-grid" data-img="slide43.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo alejándose en buggy de Cañón Cosmo hacia el Templo de los Ancianos mientras Cait Sith advierte sobre la Piedra Angular de Dio"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud y Tifa en primer plano en el buggy preocupados mirando a Nibelheim reconstruida al fondo"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo entrando en Nibelheim intacto sin reconocer a los vecinos y viendo personas de túnicas negras"></div>
+            <div class="quad-tile br" role="img" aria-label="Cait Sith hablando en el ayuntamiento de Nibelheim sobre la reconstrucción de Shinra y la observación científica de las túnicas negras"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 44: MANSIÓN SHINRA, LUCRECIA Y VINCENT -->
+    <section class="slide" data-slide="44">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">44 · Mansión Shinra</span>
+          <h1 class="slide-title">La Mansión Shinra, Lucrecia y la unión de Vincent</h1>
+          <p class="slide-lead">
+            Al investigar las túnicas negras en la Mansión Shinra, el grupo despierta a Vincent en el sótano y conoce el trágico destino de Lucrecia y su vínculo con Sefirot.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Investigando la Mansión Shinra en Nibelheim</h3>
+            <p>
+              El grupo decide entrar en la <strong>Mansión Shinra</strong> de <strong>Nibelheim</strong> para investigar tras ver a varias personas de <strong>túnicas negras</strong> rondando por allí.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La tumba en el sótano</h3>
+            <p>
+              Cuando el grupo baja al sótano de la mansión, descubre una <strong>tumba</strong> y se acerca a ella.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Vincent, ex-Turco penitente</h3>
+            <p>
+              La tumba se abre de repente y conocen a <strong>Vincent</strong>, un <strong>ex-Turco</strong> que se encerró en un largo letargo por considerar que no pudo proteger a una mujer llamada <strong>Lucrecia</strong>, quien —según cuenta— fue la mujer que dio a luz a <strong>Sefirot</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Deseo de venganza contra Hojo</h3>
+            <p>
+              <strong>Vincent</strong> pregunta al grupo si es probable cruzarse con el <strong>profesor Hojo</strong> si viaja con ellos y, al saber que es muy posible, decide unirse porque fue <strong>Hojo</strong> quien dirigió el <strong>Proyecto Jenova</strong> y quiere vengarse por lo que le hicieron a <strong>Lucrecia</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide44.jpg" alt="La Mansión Shinra, Lucrecia y la unión de Vincent" />
+          </div>
+          <div class="quad-grid" data-img="slide44.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo entrando en la Mansión Shinra de Nibelheim para investigar tras ver túnicas negras"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo bajando al sótano de la mansión y acercándose a una tumba"></div>
+            <div class="quad-tile bl" role="img" aria-label="La tumba abriéndose y Vincent contando su pasado como ex-Turco y la historia de Lucrecia y Sefirot"></div>
+            <div class="quad-tile br" role="img" aria-label="Vincent preguntando por el profesor Hojo y decidiendo unirse al grupo para vengarse por Lucrecia"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 45: AVERÍA DEL BUGGY, CID HIGHWIND Y LA PIEDRA ANGULAR -->
+    <section class="slide" data-slide="45">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">45 · Cid Highwind y Gold Saucer</span>
+          <h1 class="slide-title">Avería del buggy, Cid Highwind y la Piedra Angular</h1>
+          <p class="slide-lead">
+            Con Vincent ya en el equipo, un contratiempo mecánico camino a Gold Saucer lleva al grupo a conocer a un piloto clave antes de conseguir la reliquia de Dio.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Avería del buggy en ruta</h3>
+            <p>
+              Con <strong>Vincent</strong> en el equipo, el grupo parte en <strong>buggy</strong> hacia <strong>Gold Saucer</strong> para pedirle a <strong>Dio</strong> la <strong>Piedra Angular</strong> con la que abrir el <strong>Templo de los Ancianos</strong> y buscar la <strong>Materia Negra</strong> que pidió la tribu <strong>Gi</strong>, pero el vehículo sufre una avería y deben bajar a buscar una alternativa.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Encuentro con Cid Highwind</h3>
+            <p>
+              Por suerte llegan a un aeródromo donde conocen a <strong>Cid Highwind</strong>, un aviador con el que harán buenas migas en el futuro y que les ofrece transportarlos en su <strong>avioneta</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Vuelo hasta Gold Saucer</h3>
+            <p>
+              Gracias a la ayuda de <strong>Cid</strong>, el equipo viaja en avioneta y logra llegar sin más rodeos hasta <strong>Gold Saucer</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Dio entrega la Piedra Angular</h3>
+            <p>
+              El grupo habla con <strong>Dio</strong> sobre la necesidad de abrir la puerta del <strong>Templo de los Ancianos</strong> y, agradecido porque le ayudaron a resolver el misterio de los tiroteados en el parque, accede a entregarles la <strong>Piedra Angular</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide45.jpg" alt="Avería del buggy, Cid Highwind y la Piedra Angular" />
+          </div>
+          <div class="quad-grid" data-img="slide45.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El buggy con Vincent en el grupo sufriendo una avería camino a Gold Saucer"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo llegando al aeródromo y conociendo a Cid Highwind junto a su avioneta"></div>
+            <div class="quad-tile bl" role="img" aria-label="Vuelo en la avioneta de Cid Highwind hasta Gold Saucer"></div>
+            <div class="quad-tile br" role="img" aria-label="Dio entregando la Piedra Angular al grupo en agradecimiento por resolver el caso del parque"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 46: NOCHE EN GOLD SAUCER, CITA EN LA NORIA Y TRAICIÓN DE CAIT SITH -->
+    <section class="slide" data-slide="46">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">46 · La Noria y la Traición</span>
+          <h1 class="slide-title">Noche en Gold Saucer, la noria y la traición de Cait Sith</h1>
+          <p class="slide-lead">
+            Entre advertencias sobre el templo, una cita íntima de Cloud y Aeris en la noria y el descubrimiento de Cait Sith entregando la piedra angular a Shinra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Leyenda del templo y noche en Gold Saucer</h3>
+            <p>
+              Antes de dormir en <strong>Gold Saucer</strong>, <strong>Cait Sith</strong> advierte a <strong>Cloud</strong> de las leyendas que dicen que nadie sale vivo del <strong>Templo de los Ancianos</strong>, pero <strong>Cloud</strong> confía en la fortaleza del grupo para superarlo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Cita de Cloud y Aeris en la noria</h3>
+            <p>
+              <strong>Aeris</strong> invita a <strong>Cloud</strong> a pasar la noche en la <strong>noria</strong> de <strong>Gold Saucer</strong>; allí ella confiesa que aunque pensaba en <strong>Zack</strong>, ahora quiere conocer mejor a <strong>Cloud</strong>, y ambos comparten un momento romántico en el que él también siente un gran cariño por ella.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. La piedra angular en manos de Shinra</h3>
+            <p>
+              Al bajar de la noria, <strong>Cloud</strong> y <strong>Aeris</strong> se topan con <strong>Cait Sith</strong> entregando la <strong>piedra angular</strong> a soldados de <strong>Shinra</strong>, desatando una fuerte discusión por lo que el grupo considera una traición incuestionable.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Jugando a dos bandas</h3>
+            <p>
+              <strong>Cait Sith</strong> alega que quería que <strong>Shinra</strong> limpiase el templo por precaución, pero el equipo lo ve como una excusa; en realidad juega a dos bandas entre su vínculo directo con <strong>Shinra</strong> y el apego que siente por el grupo.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide46.jpg" alt="Noche en Gold Saucer, la noria y la traición de Cait Sith" />
+          </div>
+          <div class="quad-grid" data-img="slide46.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Cait Sith advirtiendo a Cloud en su habitación sobre las leyendas mortales del Templo de los Ancianos"></div>
+            <div class="quad-tile tr" role="img" aria-label="Cloud y Aeris compartiendo un momento romántico en la noria de Gold Saucer mientras ella habla de Zack y de conocerlo mejor"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud y Aeris al salir de la noria viendo a Cait Sith entregar la piedra angular a soldados de Shinra y discutiendo con él"></div>
+            <div class="quad-tile br" role="img" aria-label="Cait Sith justificando su decisión ante el grupo mientras juega a dos bandas entre Shinra y el equipo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 47: VUELO AL TEMPLO, BAJAS DE SHINRA Y VOCES DE LOS ANCIANOS -->
+    <section class="slide" data-slide="47">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">47 · El Templo de los Ancianos</span>
+          <h1 class="slide-title">Llegada al templo, secuelas de Shinra y voces ancestrales</h1>
+          <p class="slide-lead">
+            Tras pasar la noche en Gold Saucer, el grupo vuela en la avioneta hasta el Templo de los Ancianos, donde comprueba el choque contra Shinra y Aeris siente los espíritus de los Ancianos.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Embarque en avioneta tras la noche</h3>
+            <p>
+              Tras pasar la noche en <strong>Gold Saucer</strong>, el equipo regresa a la zona del aeródromo para embarcar en la <strong>avioneta</strong> y poner rumbo al <strong>Templo de los Ancianos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Shinra adelantada y bajas tras el choque</h3>
+            <p>
+              Al llegar en avioneta al <strong>Templo de los Ancianos</strong>, descubren que <strong>Shinra</strong> se ha adelantado y que los espíritus del templo se han enfrentado a ellos, dejando varias bajas entre la gente de <strong>Shinra</strong> y los <strong>Turcos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Mejor recibimiento al entrar</h3>
+            <p>
+              El equipo entra en el <strong>Templo de los Ancianos</strong> y parece ser mejor recibido que <strong>Shinra</strong> gracias a la presencia de <strong>Aeris</strong>, la última descendiente de los <strong>Ancianos</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Los espíritus hablan a Aeris</h3>
+            <p>
+              Ya en el interior del templo, <strong>Aeris</strong> empieza a sentir que los espíritus de los <strong>Ancianos</strong> le hablan.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide47.jpg" alt="Llegada al templo, secuelas de Shinra y voces ancestrales" />
+          </div>
+          <div class="quad-grid" data-img="slide47.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El grupo volviendo al aeródromo tras la noche en Gold Saucer para embarcar en la avioneta hacia el Templo de los Ancianos"></div>
+            <div class="quad-tile tr" role="img" aria-label="Llegada en avioneta al Templo de los Ancianos viendo que Shinra se adelantó y hay bajas de Shinra y los Turcos tras enfrentar a los espíritus"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo entrando en el Templo de los Ancianos siendo mejor recibido que Shinra por ir con Aeris, última descendiente de los Ancianos"></div>
+            <div class="quad-tile br" role="img" aria-label="Aeris dentro del templo sintiendo que los espíritus de los Ancianos le hablan"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 48: LA CALAMIDAD DEL CIELO, LA VERDAD DE GÉNOVA Y EL MECANISMO DEL TEMPLO -->
+    <section class="slide" data-slide="48">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">48 · La Calamidad del Cielo</span>
+          <h1 class="slide-title">La Calamidad que cayó de los cielos y el error de Ghast</h1>
+          <p class="slide-lead">
+            Los espíritus revelan el verdadero origen extraterrestre de Génova y conducen al grupo hasta el mecanismo capaz de reducir el templo a Materia Negra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. La calamidad que cayó del cielo</h3>
+            <p>
+              Los espíritus explican a <strong>Aeris</strong> que un meteorito cayó en el norte —donde el <strong>profesor Ghast</strong> halló a <strong>Génova</strong>— trayendo una calamidad que los infectó, copió la forma de los <strong>Ancianos</strong> para engañarlos y hacer que se mataran entre sí, y los llevó a la extinción por degradación celular hasta quedar congelada allí.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. La verdad sobre Génova y el error de Ghast</h3>
+            <p>
+              Tras escuchar la verdad, el grupo comprende que el <strong>profesor Ghast</strong> se equivocó al clasificar a <strong>Génova</strong> como un Anciano: en realidad era un ser extraterrestre capaz de poseer y copiar la forma de otros humanos o ancianos.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. Llegada a la sala del mecanismo</h3>
+            <p>
+              El equipo sigue avanzando por el santuario hasta alcanzar la sala que custodia el mecanismo para convertir el propio templo en la <strong>Materia Negra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Reducir el templo a la palma de la mano</h3>
+            <p>
+              Para obtener la <strong>Materia Negra</strong>, deben lograr que el templo se reduzca hasta caber en la palma de una mano.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide48.jpg" alt="La Calamidad que cayó de los cielos y el error de Ghast" />
+          </div>
+          <div class="quad-grid" data-img="slide48.jpg">
+            <div class="quad-tile tl" role="img" aria-label="Los espíritus revelan a Aeris la caída del meteorito en el norte, la infección por degradación celular y cómo congelaron a Génova"></div>
+            <div class="quad-tile tr" role="img" aria-label="El grupo comprendiendo que el profesor Ghast se equivocó y que Génova era un ser extraterrestre capaz de copiar formas"></div>
+            <div class="quad-tile bl" role="img" aria-label="El grupo llegando a la sala que custodia el mecanismo para transformar el templo en la Materia Negra"></div>
+            <div class="quad-tile br" role="img" aria-label="El mecanismo para reducir el templo hasta que quepa en la palma de la mano y obtener la Materia Negra"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 49: EL GUARDIÁN DEL TEMPLO, EL DERRUMBE Y EL SACRIFICIO DE CAIT SITH -->
+    <section class="slide" data-slide="49">
+      <div class="text-column">
+        <div class="text-header">
+          <span class="chapter-tag">49 · El Guardián y el Sacrificio</span>
+          <h1 class="slide-title">El guardián del muro y el sacrificio de Cait Sith</h1>
+          <p class="slide-lead">
+            Tras derrotar a la criatura que custodia el mecanismo, el inicio del derrumbe lleva a Cait Sith a sacrificarse para que el equipo sobreviva y obtenga la Materia Negra.
+          </p>
+        </div>
+
+        <div class="points-list">
+          <article class="point-card">
+            <h3>1. Ataque del guardián y victoria del equipo</h3>
+            <p>
+              Al acercarse al dispositivo, el guardián del <strong>Templo de los Ancianos</strong> —una abominable criatura que emerge de un muro con cara demoníaca, dientes afilados y dos brazos con garras aterradoras— ataca al equipo, pero tras una dura batalla salen victoriosos.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>2. Cloud activa el mecanismo y empieza el derrumbe</h3>
+            <p>
+              El grupo se dispone a usar el mecanismo sabiendo que al activarlo el templo se derrumbará; <strong>Cloud</strong> comienza a manipularlo y los muros del <strong>Templo de los Ancianos</strong> empiezan a venirse abajo.
+            </p>
+          </article>
+
+          <article class="point-card">
+            <h3>3. El ofrecimiento de Cait Sith</h3>
+            <p>
+              Aparece <strong>Cait Sith</strong> y asegura que él se ocupará de todo, explicando que tiene un cuerpo mecánico robótico y puede asumir ese sacrificio para que ellos sobrevivan y consigan la <strong>Materia Negra</strong>.
+            </p>
+          </article>
+
+          <article class="point-card accent">
+            <h3>4. Reconciliación y huida del templo</h3>
+            <p>
+              Conmovido por el gesto de su excompañero, el grupo se reconcilia con él, le da las gracias y sale huyendo mientras <strong>Cait Sith</strong> hace que el templo se derrumbe y surja la <strong>Materia Negra</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-column">
+        <div class="media-frame">
+          <div class="desktop-media">
+            <img src="slide49.jpg" alt="El guardián del muro y el sacrificio de Cait Sith" />
+          </div>
+          <div class="quad-grid" data-img="slide49.jpg">
+            <div class="quad-tile tl" role="img" aria-label="El guardián del Templo de los Ancianos emergiendo del muro con cara demoníaca, dientes afilados y garras aterradoras"></div>
+            <div class="quad-tile tr" role="img" aria-label="El equipo saliendo victorioso tras derrotar a la bestia del muro"></div>
+            <div class="quad-tile bl" role="img" aria-label="Cloud activando el mecanismo mientras los muros del templo empiezan a derrumbarse"></div>
+            <div class="quad-tile br" role="img" aria-label="Cait Sith sacrificándose con el dispositivo mientras el equipo reconciliado huye del templo"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -657,28 +3438,262 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const speakBtn = document.getElementById("speakBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const slideDropdown = document.getElementById("slideDropdown");
     let current = 0;
+    let isAutoPlaying = false;
+    let autoPlayTimer = null;
+    let musicEnabled = true;
+
+    /* Sintetizador ambiental ligero con Web Audio API */
+    const ambientAudio = {
+      ctx: null,
+      masterGain: null,
+      intervalId: null,
+      step: 0,
+      mood: null,
+
+      moods: {
+        calm: {
+          tempoMs: 1350,
+          wave: "sine",
+          padGain: 0.022,
+          pulseGain: 0.014,
+          filterFreq: 760,
+          chords: [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 349.23],
+            [196.00, 246.94, 293.66, 392.00]
+          ]
+        },
+        tension: {
+          tempoMs: 760,
+          wave: "triangle",
+          padGain: 0.024,
+          pulseGain: 0.02,
+          filterFreq: 520,
+          chords: [
+            [146.83, 174.61, 220.00, 277.18],
+            [138.59, 174.61, 207.65, 261.63],
+            [130.81, 155.56, 196.00, 261.63],
+            [123.47, 174.61, 185.00, 233.08]
+          ]
+        },
+        adventure: {
+          tempoMs: 1120,
+          wave: "sine",
+          padGain: 0.02,
+          pulseGain: 0.015,
+          filterFreq: 880,
+          chords: [
+            [293.66, 369.99, 440.00, 587.33],
+            [246.94, 293.66, 369.99, 440.00],
+            [196.00, 246.94, 293.66, 369.99],
+            [220.00, 277.18, 329.63, 440.00]
+          ]
+        }
+      },
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.0001;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+        return true;
+      },
+
+      playStep() {
+        if (!this.ctx || !this.mood || !musicEnabled) return;
+        const cfg = this.moods[this.mood];
+        const now = this.ctx.currentTime;
+        const chord = cfg.chords[this.step % cfg.chords.length];
+        const duration = (cfg.tempoMs / 1000) * 1.35;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(cfg.filterFreq, now);
+        filter.connect(this.masterGain);
+
+        chord.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const noteGain = this.ctx.createGain();
+          osc.type = i === 0 ? "sine" : cfg.wave;
+          osc.frequency.setValueAtTime(freq, now);
+
+          const peak = i === 0 ? cfg.padGain : cfg.pulseGain;
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.exponentialRampToValueAtTime(peak, now + 0.18);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(noteGain);
+          noteGain.connect(filter);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+
+        this.step++;
+      },
+
+      start(moodName) {
+        if (!musicEnabled) return;
+        if (!this.ensureContext()) return;
+
+        const nextMood = this.moods[moodName] ? moodName : "calm";
+        const moodChanged = this.mood !== nextMood;
+        this.mood = nextMood;
+
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
+        this.masterGain.gain.exponentialRampToValueAtTime(1.0, now + 0.35);
+
+        if (moodChanged || !this.intervalId) {
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+          }
+          this.step = 0;
+          this.playStep();
+          this.intervalId = setInterval(() => this.playStep(), this.moods[this.mood].tempoMs);
+        }
+      },
+
+      stop() {
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+          this.intervalId = null;
+        }
+        if (this.ctx && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
+          this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        }
+        this.mood = null;
+      }
+    };
+
+    function getMoodForSlideNumber(slideNum) {
+      const calmSlides = new Set([5, 6, 16, 18, 20, 21, 31, 32, 36, 40, 41]);
+      const tensionSlides = new Set([2, 3, 7, 8, 10, 11, 13, 14, 22, 23, 25, 26, 27, 28, 30, 33, 35, 37, 38, 39, 42, 44, 46, 48, 49]);
+      if (calmSlides.has(slideNum)) return "calm";
+      if (tensionSlides.has(slideNum)) return "tension";
+      return "adventure";
+    }
+
+    function updateMusicButtonUI() {
+      musicBtn.classList.toggle("active", musicEnabled);
+      musicBtn.textContent = musicEnabled ? "🎵 Música: ON" : "🔇 Música: OFF";
+    }
+
+    function toggleMusicManual() {
+      musicEnabled = !musicEnabled;
+      updateMusicButtonUI();
+      if (!musicEnabled) {
+        ambientAudio.stop();
+      } else {
+        const activeSlide = slides[current];
+        const slideNum = Number(activeSlide?.dataset.slide || current + 1);
+        ambientAudio.start(getMoodForSlideNumber(slideNum));
+      }
+    }
+
+    function buildSlideDropdown() {
+      slideDropdown.innerHTML = "";
+      slides.forEach((slide, idx) => {
+        const title = slide.querySelector(".slide-title")?.innerText || `Diapositiva ${idx + 1}`;
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "dropdown-item";
+        item.dataset.index = idx;
+        item.innerHTML = `<span class="dropdown-num">${String(idx + 1).padStart(2, "0")}.</span><span>${title}</span>`;
+        item.addEventListener("click", () => {
+          goToSlide(idx);
+          closeSlideMenu();
+        });
+        slideDropdown.appendChild(item);
+      });
+    }
+
+    function syncDropdownActive() {
+      const items = slideDropdown.querySelectorAll(".dropdown-item");
+      items.forEach((item, idx) => {
+        item.classList.toggle("active", idx === current);
+      });
+    }
+
+    function openSlideMenu() {
+      slideDropdown.classList.add("open");
+      menuBtn.classList.add("open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSlideMenu() {
+      slideDropdown.classList.remove("open");
+      menuBtn.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleSlideMenu(event) {
+      event.stopPropagation();
+      if (slideDropdown.classList.contains("open")) {
+        closeSlideMenu();
+      } else {
+        openSlideMenu();
+      }
+    }
+
+    function initMobileQuadBackgrounds() {
+      document.querySelectorAll(".slide").forEach(slide => {
+        const grid = slide.querySelector(".quad-grid");
+        const desktopImg = slide.querySelector(".desktop-media img");
+        const src = grid?.dataset.img || desktopImg?.getAttribute("src");
+        if (!src) return;
+        slide.querySelectorAll(".quad-tile").forEach(tile => {
+          tile.style.backgroundImage = `url("${src}")`;
+        });
+      });
+    }
+
+    function resetSpeechUI() {
+      speakBtn.classList.remove("speaking");
+      speakBtn.textContent = "🔊 Leer diapositiva";
+      autoPlayBtn.classList.remove("speaking");
+      autoPlayBtn.textContent = "⏩ Autorreproducción";
+    }
 
     function stopSpeech() {
+      isAutoPlaying = false;
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      speakBtn.classList.remove("speaking");
-      speakBtn.textContent = "🔊 Leer diapositiva";
+      ambientAudio.stop();
+      resetSpeechUI();
     }
 
-    function toggleSpeech() {
-      if (!("speechSynthesis" in window)) {
-        alert("Tu navegador no soporta lectura por voz.");
-        return;
-      }
-
-      if (window.speechSynthesis.speaking) {
-        stopSpeech();
-        return;
+    function startReadingCurrentSlide() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
 
       const activeSlide = slides[current];
+      const slideNum = Number(activeSlide.dataset.slide || current + 1);
+      ambientAudio.start(getMoodForSlideNumber(slideNum));
+
       const title = activeSlide.querySelector(".slide-title")?.innerText || "";
       const lead = activeSlide.querySelector(".slide-lead")?.innerText || "";
       const cards = Array.from(activeSlide.querySelectorAll(".point-card"))
@@ -699,14 +3714,61 @@
       if (esVoice) utterance.voice = esVoice;
 
       utterance.onstart = () => {
-        speakBtn.classList.add("speaking");
-        speakBtn.textContent = "⏹ Detener lectura";
+        resetSpeechUI();
+        if (isAutoPlaying) {
+          autoPlayBtn.classList.add("speaking");
+          autoPlayBtn.textContent = "⏹ Detener autorreproducción";
+        } else {
+          speakBtn.classList.add("speaking");
+          speakBtn.textContent = "⏹ Detener lectura";
+        }
       };
 
-      utterance.onend = () => stopSpeech();
-      utterance.onerror = () => stopSpeech();
+      utterance.onend = () => {
+        if (isAutoPlaying && current < slides.length - 1) {
+          autoPlayTimer = setTimeout(() => {
+            if (!isAutoPlaying) return;
+            current++;
+            slides.forEach((slide, idx) => {
+              slide.classList.toggle("active", idx === current);
+            });
+            counter.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = current === slides.length - 1;
+            syncDropdownActive();
+            startReadingCurrentSlide();
+          }, 800);
+        } else {
+          stopSpeech();
+        }
+      };
+
+      utterance.onerror = (e) => {
+        if (e.error !== "interrupted" && e.error !== "canceled") {
+          stopSpeech();
+        }
+      };
 
       window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleSpeech(autoMode) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no soporta lectura por voz.");
+        return;
+      }
+
+      const wasSpeaking = window.speechSynthesis.speaking || autoPlayTimer !== null;
+      const wasSameMode = (autoMode && isAutoPlaying) || (!autoMode && !isAutoPlaying && wasSpeaking);
+
+      stopSpeech();
+
+      if (wasSameMode) {
+        return;
+      }
+
+      isAutoPlaying = autoMode;
+      startReadingCurrentSlide();
     }
 
     function updateDeck() {
@@ -717,17 +3779,31 @@
       counter.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
+      syncDropdownActive();
     }
 
-    function changeSlide(step) {
-      const next = current + step;
-      if (next >= 0 && next < slides.length) {
-        current = next;
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        current = index;
         updateDeck();
       }
     }
 
+    function changeSlide(step) {
+      goToSlide(current + step);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("navMenuWrapper").contains(e.target)) {
+        closeSlideMenu();
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSlideMenu();
+        return;
+      }
       if (e.key === "ArrowRight") changeSlide(1);
       if (e.key === "ArrowLeft") changeSlide(-1);
     });
@@ -736,6 +3812,9 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
+    buildSlideDropdown();
+    initMobileQuadBackgrounds();
+    updateMusicButtonUI();
     updateDeck();
   </script>
 </body>
